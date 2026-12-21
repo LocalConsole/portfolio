@@ -3,143 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Web Build — сайты, Telegram-боты и приложения в Ташкенте</title>
-<meta name="description" content="Делаем сайты, Telegram-боты и приложения для Google Play. Сначала бесплатное демо под ваш бизнес, оплата только если понравится.">
+<title>Web Build — студия сайтов, Telegram-ботов и приложений, Ташкент</title>
+<meta name="description" content="Студия Web Build: сайты, Telegram-боты и приложения для Google Play. Сначала бесплатное демо под ваш бизнес, оплата только если понравится.">
 <meta property="og:title" content="Web Build — сайты, боты и приложения">
 <meta property="og:description" content="Сначала бесплатное демо. Оплата только если понравится.">
-<meta property="og:image" content="https://localconsole.github.io/portfolio/img/savat.jpg">
-<meta name="theme-color" content="#f6f3ec">
+<meta property="og:image" content="https://localconsole.github.io/portfolio/img/olim.jpg">
+<meta name="theme-color" content="#0d0f0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ec;--ink:#17201b;--dim:#5d6a62;--line:#dcd6c8;--card:#fffdf8;--acc:#0f6b46;--acc-ink:#fff}
+:root{--bg:#0d0f0c;--bg2:#141712;--card:#191d17;--line:#2a3027;--ink:#f1f4ec;--dim:#9aa493;--acc:#c6f24e;--acc-ink:#10140a;--warm:#ff8a4c}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",Inter,Roboto,system-ui,sans-serif}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
-.logo span{color:var(--acc)}
-.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;transition:transform .15s,background .15s}
-.btn:hover{background:#0c5939;transform:translateY(-2px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+h1,h2,.num,.logo{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.03em}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(13,15,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center}
+.logo i:before{content:"";width:12px;height:12px;border:3px solid var(--acc-ink);border-right-color:transparent;border-radius:50%;transform:rotate(-45deg)}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:500;color:var(--dim);font-size:15px}
+nav a{position:relative;padding:6px 0}
+nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);transition:width .25s}
+nav a:hover{color:var(--ink)}nav a:hover:after{width:100%}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;font-size:13px;font-weight:700}
+.lang button{all:unset;cursor:pointer;padding:5px 11px;border-radius:99px;color:var(--dim)}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-ink);font-weight:800;padding:14px 22px;border-radius:14px;transition:transform .15s,box-shadow .2s;cursor:pointer}
+.btn:after{content:"→";transition:transform .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.btn:hover:after{transform:translateX(4px)}
 .btn:active{transform:translateY(0)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.ghost:hover{background:var(--card)}
-.hero{padding:56px 0 40px}
-h1{font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.03em;max-width:15ch}
-.hero p{font-size:20px;color:var(--dim);max-width:52ch;margin:22px 0 28px}
+.btn.sm{padding:10px 16px;border-radius:12px;font-size:15px}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.line:hover{box-shadow:none;border-color:var(--ink)}
+
+.hero{position:relative;padding:76px 0 30px}
+.hero:before{content:"";position:absolute;inset:-120px 0 auto 0;height:620px;background:radial-gradient(600px 320px at 78% 30%,rgba(198,242,78,.16),transparent 70%),radial-gradient(500px 300px at 10% 0,rgba(255,138,76,.10),transparent 70%);pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--dim)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,242,78,.6)}100%{box-shadow:0 0 0 12px rgba(198,242,78,0)}}
+h1{font-size:clamp(36px,6.6vw,84px);line-height:1.02;font-weight:800;margin:22px 0;max-width:14ch}
+h1 em{font-style:normal;color:var(--acc)}
+.hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--dim);max-width:54ch;margin-bottom:30px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:56px 0 8px}
-.sub{color:var(--dim);margin-bottom:24px;max-width:60ch}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
-.price b{display:block;font-size:30px;letter-spacing:-.02em;margin:6px 0}
-.price small{color:var(--dim);font-size:15px}
+.enter>*{opacity:0;transform:translateY(18px);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
+.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(4){animation-delay:.24s}.enter>*:nth-child(5){animation-delay:.32s}
+@keyframes in{to{opacity:1;transform:none}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden}
+.stats div{padding:22px 24px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.num{font-size:clamp(26px,3.4vw,40px);font-weight:800;color:var(--acc)}
+.stats span{display:block;color:var(--dim);font-size:14px;margin-top:2px}
+
+.tape{margin:54px 0 0;display:grid;gap:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tape .line{display:flex;gap:16px;width:max-content;animation:run 60s linear infinite}
+.tape .line.rev{animation-direction:reverse;animation-duration:72s}
+.tape:hover .line{animation-play-state:paused}
+.tape img{height:190px;width:auto;border-radius:14px;border:1px solid var(--line);display:block}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:92px 0 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.eyebrow{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,4.4vw,52px);line-height:1.05;font-weight:800;max-width:18ch}
+.head p{color:var(--dim);max-width:46ch}
+
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .2s,border-color .2s}
+.s:hover{transform:translateY(-4px);border-color:var(--acc)}
+.s svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.s h3{font-size:22px;font-weight:800}
+.s .from{font-family:Unbounded;font-size:30px;font-weight:800;margin:10px 0 12px}
+.s .from small{font:500 15px Manrope;color:var(--dim);margin-right:6px}
+.s ul{list-style:none;padding:0;color:var(--dim);font-size:15.5px}
+.s li{padding:7px 0 7px 22px;border-top:1px solid var(--line);position:relative}
+.s li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--acc)}
+
+.grp{margin-top:54px}
+.grp:first-of-type{margin-top:0}
+.grp h3.g{font-family:Unbounded;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.grp h3.g i{font:800 13px Manrope;font-style:normal;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:3px 10px}
+.grp>p{color:var(--dim);max-width:70ch;margin:8px 0 22px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.work{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.work:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(23,32,27,.12)}
-.shot{aspect-ratio:16/10;overflow:hidden;background:#e9e4d7}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
-.work:hover img{transform:scale(1.03)}
-.work.big{grid-column:span 2}.work.big .shot{aspect-ratio:auto;flex:1;min-height:260px}.phone .shot{aspect-ratio:4/5}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.soon{display:inline-block;background:#e7f1ea;color:var(--acc);font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle}
-.work div.t{padding:16px 18px 18px}
-.work h3{font-size:19px;letter-spacing:-.01em}
-.work p{color:var(--dim);font-size:15px;margin-top:4px}
-.tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.steps li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
-.steps li:before{content:counter(s);display:block;font-weight:800;font-size:28px;color:var(--acc);margin-bottom:6px}
-.cta{background:var(--ink);color:#f6f3ec;border-radius:24px;padding:44px 32px;margin:64px 0 40px;text-align:center}
-.cta h2{margin:0 0 10px}
-.cta p{color:#b9c4bc;margin-bottom:24px}
-.cta .btn{background:#f6f3ec;color:var(--ink)}
-.cta .btn:hover{background:#fff}
-footer{color:var(--dim);font-size:14px;padding:0 0 40px}
-@media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.grid,.prices{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.work.big{grid-column:auto}.g2,.g4{grid-template-columns:1fr}.grid,.prices,.steps{grid-template-columns:1fr}.hero{padding:32px 0 24px}.btn{width:100%;text-align:center}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+.w{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.w:hover{transform:translateY(-4px);border-color:#4a5444}
+.w.wide{grid-column:1/-1;flex-direction:row}
+.w.wide .frame{flex:1.5}.w.wide .t{flex:1;border-top:0;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:34px}
+.w.wide h3{font-size:30px}.w.wide p{font-size:17px}
+.frame{position:relative;background:#0a0c09;padding:34px 14px 0;overflow:hidden;flex:1}
+.frame:before{content:"";position:absolute;left:16px;top:13px;width:9px;height:9px;border-radius:50%;background:#ff5f57;box-shadow:15px 0 #febc2e,30px 0 #28c840}
+.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:10px 10px 0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.w:hover .frame img{transform:scale(1.03)}
+.frame.ph{padding:22px 0 0;display:grid;place-items:end center;background:radial-gradient(260px 200px at 50% 100%,rgba(198,242,78,.14),transparent),#0a0c09}
+.frame.ph:before{display:none}
+.frame.ph img{width:56%;aspect-ratio:9/14;border:6px solid #23271f;border-bottom:0;border-radius:26px 26px 0 0}
+.open{position:absolute;right:14px;top:8px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:99px;opacity:0;transform:translateY(-6px);transition:.25s}
+.w:hover .open{opacity:1;transform:none}
+.w .t{padding:18px 20px 20px;border-top:1px solid var(--line)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.badge{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;margin:0 0 8px;letter-spacing:.02em}
+.badge.live{background:rgba(198,242,78,.16);color:var(--acc)}
+.badge.demo{background:rgba(255,255,255,.08);color:var(--dim)}
+.badge.soon{background:rgba(255,138,76,.14);color:var(--warm)}
+.w h3{font-size:20px;font-weight:800;margin:6px 0 4px}
+.w p{color:var(--dim);font-size:15px}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:n;padding:0}
+.steps li{list-style:none;counter-increment:n;border-top:2px solid var(--line);padding-top:18px;position:relative}
+.steps li:before{content:"0" counter(n);font-family:Unbounded;font-weight:800;font-size:15px;color:var(--acc);display:block;margin-bottom:10px}
+.steps li:after{content:"";position:absolute;top:-2px;left:0;width:44px;height:2px;background:var(--acc)}
+.steps b{display:block;font-size:19px;margin-bottom:4px}
+.steps span{color:var(--dim);font-size:15.5px}
+
+.faq{display:grid;gap:10px;max-width:860px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+summary{cursor:pointer;list-style:none;font-weight:800;font-size:18px;padding:18px 0;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--acc);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--dim);padding:0 0 20px}
+
+.cta{margin:96px 0 0;background:var(--acc);color:var(--acc-ink);border-radius:30px;padding:clamp(34px,6vw,70px);display:grid;grid-template-columns:1.4fr auto;gap:30px;align-items:center}
+.cta h2{max-width:16ch}
+.cta p{margin-top:12px;font-weight:500;max-width:46ch}
+.cta .btn{background:var(--acc-ink);color:var(--acc);font-size:18px;padding:18px 28px}
+.cta .btn:hover{box-shadow:0 12px 30px rgba(16,20,10,.35)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:34px 0 44px}
+
+@media(max-width:940px){nav{display:none}.lang{margin-left:auto}.srv,.grid{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.cta{grid-template-columns:1fr}.w.wide{flex-direction:column}.w.wide .t{border-left:0;border-top:1px solid var(--line);padding:20px}}
+@media(max-width:600px){.srv,.grid,.steps{grid-template-columns:1fr}.top .btn{display:none}.hero{padding-top:44px}.hero .btn{width:100%;justify-content:center}.tape img{height:130px}section{padding-top:68px}.w.wide h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.enter>*{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="top"><div class="wrap">
+  <a class="logo" href="#"><i></i>Web Build</a>
+  <nav><a href="#srv" data-i="n1"></a><a href="#works" data-i="n2"></a><a href="#how" data-i="n3"></a><a href="#faq" data-i="n4"></a></nav>
+  <div class="lang"><button data-l="ru">RU</button><button data-l="uz">UZ</button></div>
+  <a class="btn sm" href="https://t.me/Web_build_uz" data-i="write"></a>
+</div></div>
+
 <div class="wrap">
-<header>
-  <a class="logo" href="#">Web<span>Build</span></a>
-  <a class="btn ghost" href="https://t.me/Web_build_uz">Написать в Telegram</a>
-</header>
-
-<section class="hero">
-  <h1>Сайты, боты и приложения для вашего бизнеса</h1>
-  <p>Сначала делаем бесплатное демо под ваш магазин или услугу. Вы смотрите его на своём телефоне и платите, только если понравилось.</p>
-  <div class="row">
-    <a class="btn" href="https://t.me/Web_build_uz">Заказать бесплатное демо</a>
-    <a class="btn ghost" href="#works">Посмотреть работы</a>
+<header class="hero enter">
+  <span class="pill"><b></b><span data-i="pill"></span></span>
+  <h1 data-i="h1"></h1>
+  <p class="lead" data-i="lead"></p>
+  <div class="row"><a class="btn" href="https://t.me/Web_build_uz" data-i="demo"></a><a class="btn line" href="#works" data-i="see"></a></div>
+  <div class="stats">
+    <div><div class="num">16</div><span data-i="st1"></span></div>
+    <div><div class="num">$0</div><span data-i="st2"></span></div>
+    <div><div class="num">3</div><span data-i="st3"></span></div>
+    <div><div class="num">100%</div><span data-i="st4"></span></div>
   </div>
-</section>
+</header>
+</div>
 
-<section>
-  <h2>Цены</h2>
-  <p class="sub">Цена зависит от объёма, о ней можно договориться. После оплаты передаём полный доступ.</p>
-  <div class="prices">
-    <div class="price"><span class="tag">Telegram-бот</span><b>от $25</b><small>Каталог, заказы, запись клиентов, ответы на частые вопросы.</small></div>
-    <div class="price"><span class="tag">Сайт</span><b>от $150</b><small>Каталог с ценами и размерами, корзина, несколько языков, заявка в Telegram.</small></div>
-    <div class="price"><span class="tag">Приложение Android</span><b>от $300</b><small>Ваш магазин или сервис в Google Play.</small></div>
+<div class="tape" aria-hidden="true"><div class="line" id="t1"></div><div class="line rev" id="t2"></div></div>
+
+<div class="wrap">
+<section id="srv">
+  <div class="head"><div><div class="eyebrow" data-i="e1"></div><h2 data-i="h_srv"></h2></div><p data-i="p_srv"></p></div>
+  <div class="srv">
+    <div class="s"><svg viewBox="0 0 48 48"><path d="M42 8 6 22l11 4 4 13 6-8 9 7z"/><path d="m17 26 17-12"/></svg><h3 data-i="s1"></h3><div class="from"><small data-i="from"></small>$25</div><ul data-i="s1l"></ul></div>
+    <div class="s"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38M11 13h.1M16 13h.1M13 26h12M13 32h20"/></svg><h3 data-i="s2"></h3><div class="from"><small data-i="from"></small>$150</div><ul data-i="s2l"></ul></div>
+    <div class="s"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 9h6M22 38h4"/><path d="m20 20 9 5-9 5z"/></svg><h3 data-i="s3"></h3><div class="from"><small data-i="from"></small>$300</div><ul data-i="s3l"></ul></div>
   </div>
 </section>
 
 <section id="works">
-  <h2>Работы</h2>
-  <p class="sub">Каждую можно открыть и потрогать. Магазины удобнее смотреть с телефона.</p>
-  <div class="grid">
-    <a class="work big" href="https://olim-polvon.com"><div class="shot"><img src="img/olim.jpg" alt="Сайт ресторана" loading="lazy"></div><div class="t"><span class="tag">Сайт и бот ресторана</span><h3>Olim Polvon</h3><p>Меню, бронь стола, помощник по блюдам. Заявки приходят в Telegram.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/Riviera/"><div class="shot"><img src="img/riviera.jpg" alt="Сайт катка" loading="lazy"></div><div class="t"><span class="tag">Сайт с бронью</span><h3>Каток Riviera Ice</h3><p>Сеансы, абонементы, загрузка льда на сейчас.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/original/"><div class="shot"><img src="img/original.jpg" alt="Сайт супермаркета" loading="lazy"></div><div class="t"><span class="tag">Бот, мини-приложение, касса</span><h3>Супермаркет</h3><p>Заказ в Telegram, планшет кассы и панель администратора.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/korzini/"><div class="shot"><img src="img/savat.jpg" alt="Сайт доставки фруктов" loading="lazy"></div><div class="t"><span class="tag">Интернет-магазин</span><h3>Доставка фруктов и сухофруктов</h3><p>Каталог, подарочные корзины, три языка.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/Local-Hotel/"><div class="shot"><img src="img/hotel.jpg" alt="Сайт отеля" loading="lazy"></div><div class="t"><span class="tag">Сайт с бронированием</span><h3>Апартаменты в Ташкенте</h3><p>Номера, даты заезда, заявка на бронь.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/yapraq/"><div class="shot"><img src="img/yapraq.jpg" alt="Магазин текстиля" loading="lazy"></div><div class="t"><span class="tag">Магазин в телефоне</span><h3>Домашний текстиль</h3><p>Розница и опт, выбор расцветки, четыре языка.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/lovestory-demo/"><div class="shot"><img src="img/lovestory.jpg" alt="Магазин пижам" loading="lazy"></div><div class="t"><span class="tag">Магазин в телефоне</span><h3>Пижамы и бельё</h3><p>Цвет и размер, скидка на вторую вещь считается сама.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/mila/"><div class="shot"><img src="img/mila.jpg" alt="Магазин детской одежды" loading="lazy"></div><div class="t"><span class="tag">Интернет-магазин</span><h3>Детская одежда</h3><p>Каталог, подбор размера по росту, заказ в Telegram.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/Antel-art/"><div class="shot"><img src="img/antel.jpg" alt="Сайт типографии" loading="lazy"></div><div class="t"><span class="tag">Сайт компании</span><h3>Реклама и печать</h3><p>Каталог услуг, блог, заявка в один клик.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/Adinora-Agensy/"><div class="shot"><img src="img/adinora.jpg" alt="Сайт кастинг-агентства" loading="lazy"></div><div class="t"><span class="tag">Сайт с базой и входом</span><h3>Кастинг-агентство</h3><p>База моделей и актёров, регистрация, три языка.</p></div></a>
-    <a class="work" href="https://localconsole.github.io/renessans3/"><div class="shot"><img src="img/renessans.jpg" alt="Сайт учебного центра" loading="lazy"></div><div class="t"><span class="tag">Сайт с тестами</span><h3>Учебный центр</h3><p>Курсы, онлайн-тест, запись на пробный урок.</p></div></a>
-  </div>
+  <div class="head"><div><div class="eyebrow" data-i="e2"></div><h2 data-i="h_w"></h2></div><p data-i="p_w"></p></div>
+  <div id="groups"></div>
 </section>
 
-<section>
-  <h2>Telegram-боты</h2>
-  <p class="sub">Оба работают. Откройте в Telegram и попробуйте сами.</p>
-  <div class="g2">
-    <a class="work phone" href="https://t.me/navbatonline_bot"><div class="shot"><img src="img/navbat.jpg" alt="Бот записи клиентов" loading="lazy"></div><div class="t"><span class="tag">Запись клиентов</span><h3>Navbat</h3><p>Страница мастера с услугами и ценами. Клиент сам выбирает время, бот напоминает о визите.</p></div></a>
-    <a class="work phone" href="https://t.me/navbatonline_bot"><div class="shot"><img src="img/navbat-panel.jpg" alt="Панель мастера" loading="lazy"></div><div class="t"><span class="tag">Панель владельца</span><h3>Navbat: кабинет мастера</h3><p>Записи по дням, часы работы, услуги, QR-код для клиентов.</p></div></a>
-  </div>
+<section id="how">
+  <div class="head"><div><div class="eyebrow" data-i="e3"></div><h2 data-i="h_how"></h2></div><p data-i="p_how"></p></div>
+  <ol class="steps" data-i="steps"></ol>
 </section>
 
-<section>
-  <h2>Свои продукты</h2>
-  <p class="sub">Делаем не только на заказ. Эти проекты наши, они скоро выйдут в Google Play.</p>
-  <div class="g4">
-    <a class="work" href="https://t.me/Multi_level_bot"><div class="shot"><img src="img/multilevel.jpg" alt="Multilevel Speaking" loading="lazy"></div><div class="t"><span class="tag">Обучение <span class="soon">скоро в Play</span></span><h3>Multilevel Speaking</h3><p>Тренажёр устного экзамена: вопросы, запись ответа, разбор.</p></div></a>
-    <a class="work" href="https://t.me/navbatonline_bot"><div class="shot"><img src="img/navbat.jpg" alt="Navbat" loading="lazy"></div><div class="t"><span class="tag">Сервис записи <span class="soon">скоро в Play</span></span><h3>Navbat</h3><p>Запись к мастерам в одном приложении.</p></div></a>
-    <a class="work" href="https://t.me/LocalConsole"><div class="shot"><img src="img/chesshaos.jpg" alt="Игра ChessHaos" loading="lazy"></div><div class="t"><span class="tag">Игра · Android и ПК</span><h3>ChessHaos</h3><p>Шахматы с 17 режимами, до четырёх игроков, игра по Wi-Fi.</p></div></a>
-    <a class="work" href="https://t.me/LocalConsole"><div class="shot"><img src="img/lasthaos.jpg" alt="Игра LastHaos" loading="lazy"></div><div class="t"><span class="tag">Игра · Android и ПК</span><h3>LastHaos</h3><p>Шутер с карточками усилений, до 16 игроков по сети.</p></div></a>
-  </div>
+<section id="faq">
+  <div class="head"><div><div class="eyebrow" data-i="e4"></div><h2 data-i="h_faq"></h2></div></div>
+  <div class="faq" data-i="faq"></div>
 </section>
 
-<section>
-  <h2>Как мы работаем</h2>
-  <ol class="steps" style="padding:0;margin-top:20px">
-    <li><b>Вы пишете</b><br>Что продаёте и как сейчас принимаете заказы.</li>
-    <li><b>Мы делаем демо</b><br>Бесплатно, с вашими товарами и ценами.</li>
-    <li><b>Вы смотрите</b><br>Говорите, что поменять. Не понравилось — ничего не должны.</li>
-    <li><b>Запуск</b><br>После оплаты передаём полный доступ и помогаем начать.</li>
-  </ol>
-</section>
-
-<section class="cta">
-  <h2>Заказы всё ещё идут через директ?</h2>
-  <p>Напишите нам, и мы покажем, как это будет выглядеть у вас.</p>
-  <a class="btn" href="https://t.me/Web_build_uz">Написать в Telegram</a>
-</section>
-
-<footer>Web Build, Ташкент · Telegram: @Web_build_uz</footer>
+<div class="cta"><div><h2 data-i="cta_h"></h2><p data-i="cta_p"></p></div><a class="btn" href="https://t.me/Web_build_uz" data-i="write"></a></div>
+<footer><span>© 2026 Web Build · <span data-i="city"></span></span><a href="https://t.me/Web_build_uz">Telegram: @Web_build_uz</a></footer>
 </div>
+
+<script>
+const P='https://localconsole.github.io/';
+// st: live — запущено у заказчика; demo — демо на заказ, не куплено; own — свои продукты. ph — снимок с телефона
+const W=[
+ {st:'live',img:'olim',href:'https://olim-polvon.com',tag:['Сайт и бот ресторана','Restoran sayti va boti'],t:'Olim Polvon',d:['Меню, бронь стола и помощник по блюдам. Заявки приходят в Telegram. Работает на своём адресе olim-polvon.com.','Menyu, stol band qilish va taomlar bo‘yicha yordamchi. Buyurtmalar Telegramga keladi. O‘z manzilida ishlaydi: olim-polvon.com.']},
+ {st:'demo',img:'riviera',href:P+'Riviera/',tag:['Сайт с бронью','Band qilish sayti'],t:'Riviera Ice',d:['Каток: сеансы, абонементы, загрузка льда прямо сейчас.','Muz maydoni: seanslar, abonementlar, hozirgi bandlik.']},
+ {st:'demo',img:'original',href:P+'original/',tag:['Бот, мини-приложение, касса','Bot, mini ilova, kassa'],t:'Original Supermarket',d:['Заказ в Telegram, планшет кассы и панель администратора.','Telegramda buyurtma, kassa plansheti va admin panel.']},
+ {st:'demo',img:'savat',href:P+'korzini/',tag:['Интернет-магазин','Internet-do‘kon'],t:'UZB Savat',d:['Фрукты и сухофрукты: каталог, подарочные корзины, три языка.','Meva va quruq mevalar: katalog, sovg‘a savatlari, uch til.']},
+ {st:'demo',img:'hotel',href:P+'Local-Hotel/',tag:['Сайт с бронированием','Bron qilish sayti'],t:'Local Hotel',d:['Апартаменты: номера, даты заезда, заявка на бронь.','Apartamentlar: xonalar, sanalar, bron uchun ariza.']},
+ {st:'demo',ph:1,img:'yapraq',href:P+'yapraq/',tag:['Магазин в телефоне','Telefondagi do‘kon'],t:'Yaprak Home',d:['Домашний текстиль: розница и опт, выбор расцветки, четыре языка.','Uy to‘qimachiligi: dona va optom, rang tanlash, to‘rt til.']},
+ {st:'demo',ph:1,img:'lovestory',href:P+'lovestory-demo/',tag:['Магазин в телефоне','Telefondagi do‘kon'],t:'Love Story',d:['Пижамы и бельё: цвет, размер, скидка на вторую вещь считается сама.','Pijama va ichki kiyim: rang, o‘lcham, ikkinchi buyumga chegirma o‘zi hisoblanadi.']},
+ {st:'demo',img:'mila',href:P+'mila/',tag:['Интернет-магазин','Internet-do‘kon'],t:'Mila baby & kids',d:['Детская одежда: каталог, подбор размера по росту, заказ в Telegram.','Bolalar kiyimi: katalog, bo‘yga qarab o‘lcham, Telegram orqali buyurtma.']},
+ {st:'demo',img:'antel',href:P+'Antel-art/',tag:['Сайт компании','Kompaniya sayti'],t:'Antel Art',d:['Реклама и печать: каталог услуг, блог, заявка в один клик.','Reklama va bosma: xizmatlar katalogi, blog, bir bosishda ariza.']},
+ {st:'demo',img:'adinora',href:P+'Adinora-Agensy/',tag:['Сайт с базой и входом','Baza va kirishli sayt'],t:'Adinora Casting',d:['Кастинг-агентство: база моделей и актёров, регистрация, три языка.','Kasting agentligi: modellar va aktyorlar bazasi, ro‘yxatdan o‘tish, uch til.']},
+ {st:'demo',img:'renessans',href:P+'renessans3/',tag:['Сайт с тестами','Testli sayt'],t:'Renessans 3',d:['Учебный центр: курсы, онлайн-тест, запись на пробный урок.','O‘quv markazi: kurslar, onlayn test, sinov darsiga yozilish.']},
+ {st:'own',b:'live',ph:1,img:'navbat',href:'https://t.me/navbatonline_bot',tag:['Telegram-бот · запись клиентов','Telegram-bot · mijozlarni yozish'],t:'Navbat',d:['Страница мастера с услугами и ценами. Клиент сам выбирает время.','Usta sahifasi: xizmatlar va narxlar. Mijoz vaqtni o‘zi tanlaydi.']},
+ {st:'own',b:'live',ph:1,img:'navbat-panel',href:'https://t.me/navbatonline_bot',tag:['Telegram-бот · кабинет мастера','Telegram-bot · usta kabineti'],t:'Navbat: кабинет',d:['Записи по дням, часы работы, услуги, QR-код для клиентов.','Kunlik yozuvlar, ish vaqti, xizmatlar, mijozlar uchun QR-kod.']},
+ {st:'own',b:'live',img:'multilevel',href:'https://t.me/Multi_level_bot',tag:['Telegram-бот · обучение','Telegram-bot · ta’lim'],t:'Multilevel Speaking',d:['Тренажёр устного экзамена: вопросы, запись ответа, разбор. Приложение для Android готовится.','Og‘zaki imtihon trenajyori: savollar, javobni yozish, tahlil. Android ilovasi tayyorlanmoqda.']},
+ {st:'own',b:'soon',img:'chesshaos',href:'https://t.me/LocalConsole',tag:['Игра · Android и ПК','O‘yin · Android va PK'],t:'ChessHaos',d:['Шахматы с 17 режимами, до четырёх игроков, игра по Wi-Fi.','17 rejimli shaxmat, to‘rt o‘yinchigacha, Wi-Fi orqali o‘yin.']},
+ {st:'own',b:'soon',img:'lasthaos',href:'https://t.me/LocalConsole',tag:['Игра · Android и ПК','O‘yin · Android va PK'],t:'LastHaos',d:['Шутер с карточками усилений, до 16 игроков по сети.','Kuchaytiruvchi kartali shuter, tarmoqda 16 o‘yinchigacha.']},
+];
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const T={ru:{n1:'Услуги',n2:'Работы',n3:'Как работаем',n4:'Вопросы',write:'Написать в Telegram',pill:'Берём новые проекты',
+ h1:'Сайты, боты и приложения, которые <em>принимают заказы</em> за вас',
+ lead:'Web Build — студия из Ташкента. Сначала бесплатно делаем демо под ваш бизнес. Вы смотрите его на своём телефоне и платите, только если понравилось.',
+ demo:'Заказать бесплатное демо',see:'Смотреть работы',st1:'работ: запущенные, демо и свои',st2:'предоплаты до демо',st3:'языка: рус, узб, англ',st4:'доступа после оплаты',
+ e1:'Услуги и цены',h_srv:'Что мы делаем',p_srv:'Цена зависит от объёма, о ней можно договориться. После оплаты всё передаём вам.',from:'от',
+ s1:'Telegram-бот',s1l:li(['Каталог и приём заказов','Запись клиентов на время','Ответы на частые вопросы','Уведомления владельцу']),
+ s2:'Сайт',s2l:li(['Каталог с ценами и размерами','Корзина и заявка в Telegram','Русский, узбекский, английский','Удобно с телефона']),
+ s3:'Приложение Android',s3l:li(['Ваш магазин или сервис','Публикация в Google Play','Уведомления клиентам','Работает вместе с ботом и сайтом']),
+ e2:'Портфолио',h_w:'Работы, которые можно открыть',p_w:'Показываем честно: что уже работает у заказчика, что сделано как демо, а что наши собственные продукты.',
+ g:{live:['Работает у заказчика','Проект запущен и принимает заявки.'],demo:['Демо на заказ','Сделаны под конкретный бизнес как бесплатное демо и показаны с согласия заказчиков. Эти проекты пока не куплены и лежат на тестовом адресе. Так выглядит то, что вы получаете до оплаты.'],own:['Свои продукты','Наши собственные проекты. Боты уже работают в Telegram. Приложения и игры готовятся к выходу в Google Play, купленных приложений на заказ у нас пока нет.']},
+ b:{live:'Работает',demo:'Демо, не куплено',soon:'Скоро в Google Play'},open:'Открыть ↗',
+ e3:'Процесс',h_how:'Четыре шага до запуска',p_how:'Вы ничем не рискуете: деньги только после того, как увидели результат.',
+ steps:[['Вы пишете','Что продаёте и как сейчас принимаете заказы.'],['Мы делаем демо','Бесплатно, с вашими товарами и ценами.'],['Вы смотрите','Говорите, что поменять. Не понравилось — ничего не должны.'],['Запуск','После оплаты передаём полный доступ и помогаем начать.']],
+ e4:'Вопросы',h_faq:'Что спрашивают чаще всего',
+ faq:[['Демо правда бесплатное?','Да. Мы делаем рабочий пример с вашими товарами. Если не подошло, вы ничего не платите.'],['У нас все заказы идут через директ. Это надо менять?','Нет. Директ остаётся, а сайт или бот берёт на себя вопросы о цене, размере и наличии и собирает заказ в готовое сообщение.'],['Кому принадлежит сайт или бот после оплаты?','Вам. Мы передаём полный доступ.'],['Почему в портфолио много демо?','Мы молодая студия и показываем всё как есть. Демо в портфолио — это настоящие заказы на пробу: часть заказчиков ещё решает, часть не купила.']],
+ cta_h:'Заказы всё ещё идут через директ?',cta_p:'Напишите нам, и мы покажем, как это будет выглядеть у вас. Бесплатно.',city:'Ташкент'},
+uz:{n1:'Xizmatlar',n2:'Ishlar',n3:'Jarayon',n4:'Savollar',write:'Telegramda yozish',pill:'Yangi loyihalar qabul qilamiz',
+ h1:'Siz uchun <em>buyurtma qabul qiladigan</em> sayt, bot va ilovalar',
+ lead:'Web Build — Toshkentdagi studiya. Avval biznesingiz uchun bepul demo qilamiz. Uni telefoningizda ko‘rasiz, yoqsa to‘laysiz.',
+ demo:'Bepul demo buyurtma qilish',see:'Ishlarni ko‘rish',st1:'ta ish: ishlayotgan, demo va o‘zimizniki',st2:'demogacha oldindan to‘lov',st3:'til: o‘zb, rus, ingliz',st4:'to‘lovdan so‘ng to‘liq kirish',
+ e1:'Xizmatlar va narxlar',h_srv:'Nima qilamiz',p_srv:'Narx hajmga bog‘liq, kelishsa bo‘ladi. To‘lovdan so‘ng hammasini sizga topshiramiz.',from:'dan',
+ s1:'Telegram-bot',s1l:li(['Katalog va buyurtma qabul qilish','Mijozlarni vaqtga yozish','Ko‘p so‘raladigan savollarga javob','Egasiga xabarnoma']),
+ s2:'Sayt',s2l:li(['Narx va o‘lchamli katalog','Savat va Telegramga ariza','O‘zbek, rus, ingliz tillari','Telefonda qulay']),
+ s3:'Android ilova',s3l:li(['Do‘koningiz yoki xizmatingiz','Google Play’ga joylash','Mijozlarga xabarnomalar','Bot va sayt bilan birga ishlaydi']),
+ e2:'Portfolio',h_w:'Ochib ko‘rsa bo‘ladigan ishlar',p_w:'Halol ko‘rsatamiz: nima buyurtmachida ishlayapti, nima demo sifatida qilingan va nima o‘z mahsulotimiz.',
+ g:{live:['Buyurtmachida ishlayapti','Loyiha ishga tushgan va arizalar qabul qilmoqda.'],demo:['Buyurtma asosidagi demolar','Aniq biznes uchun bepul demo sifatida qilingan va buyurtmachilar roziligi bilan ko‘rsatilgan. Bu loyihalar hali sotib olinmagan va sinov manzilida turibdi. To‘lovgacha siz ham shunday namunani olasiz.'],own:['O‘z mahsulotlarimiz','O‘zimizning loyihalar. Botlar Telegramda ishlayapti. Ilovalar va o‘yinlar Google Play’ga chiqishga tayyorlanmoqda, buyurtma asosida sotilgan ilovamiz hozircha yo‘q.']},
+ b:{live:'Ishlayapti',demo:'Demo, sotib olinmagan',soon:'Tez orada Google Play’da'},open:'Ochish ↗',
+ e3:'Jarayon',h_how:'Ishga tushirishgacha to‘rt qadam',p_how:'Hech qanday xavf yo‘q: pul faqat natijani ko‘rganingizdan keyin.',
+ steps:[['Siz yozasiz','Nima sotasiz va buyurtmalarni qanday qabul qilasiz.'],['Biz demo qilamiz','Bepul, sizning mahsulot va narxlaringiz bilan.'],['Siz ko‘rasiz','Nimani o‘zgartirishni aytasiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Ishga tushirish','To‘lovdan so‘ng to‘liq kirishni beramiz va boshlashga yordam beramiz.']],
+ e4:'Savollar',h_faq:'Eng ko‘p so‘raladigan savollar',
+ faq:[['Demo rostdan bepulmi?','Ha. Mahsulotlaringiz bilan ishlaydigan namuna qilamiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Bizda buyurtmalar direkt orqali. Buni o‘zgartirish kerakmi?','Yo‘q. Direkt qoladi, sayt yoki bot esa narx, o‘lcham va mavjudlik haqidagi savollarga javob beradi va buyurtmani tayyor xabarga yig‘adi.'],['To‘lovdan keyin sayt yoki bot kimniki?','Sizniki. To‘liq kirishni topshiramiz.'],['Nega portfolioda demolar ko‘p?','Biz yosh studiyamiz va hammasini boricha ko‘rsatamiz. Portfoliodagi demolar haqiqiy sinov buyurtmalari: ba’zi buyurtmachilar hali o‘ylayapti, ba’zilari sotib olmagan.']],
+ cta_h:'Buyurtmalar hali ham direkt orqalimi?',cta_p:'Bizga yozing, sizda qanday ko‘rinishini ko‘rsatamiz. Bepul.',city:'Toshkent'}};
+let L=localStorage.lcl||'ru';
+const $=s=>document.querySelector(s);
+function card(w,t,i){const b=w.b||w.st;return `<a class="w${w.st=='live'?' wide':''}" href="${w.href}" target="_blank" rel="noopener"><div class="frame${w.ph?' ph':''}"><span class="open">${t.open}</span><img src="img/${w.img}.jpg" alt="${w.t}" loading="lazy"></div><div class="t"><span class="badge ${b}">${t.b[b]}</span><span class="tag" style="display:block">${w.tag[i]}</span><h3>${w.t}</h3><p>${w.d[i]}</p></div></a>`}
+function render(){
+ const t=T[L],i=L=='ru'?0:1;document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];
+  if(e.dataset.i=='steps')e.innerHTML=v.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+  else if(e.dataset.i=='faq')e.innerHTML=v.map((s,n)=>`<details${n?'':' open'}><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
+  else e.innerHTML=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==L));
+ $('#groups').innerHTML=['live','demo','own'].map(st=>{const a=W.filter(w=>w.st==st);return `<div class="grp"><h3 class="g">${t.g[st][0]}<i>${a.length}</i></h3><p>${t.g[st][1]}</p><div class="grid">${a.map(w=>card(w,t,i)).join('')}</div></div>`}).join('');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b){L=localStorage.lcl=b.dataset.l;render()}});
+const wide=W.filter(w=>!w.ph).map(w=>`<img src="img/${w.img}.jpg" alt="">`);
+$('#t1').innerHTML=[...wide,...wide].join('');$('#t2').innerHTML=[...wide.slice().reverse(),...wide.slice().reverse()].join('');
+render();
+</script>
 </body>
 </html>
