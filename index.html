@@ -133,6 +133,21 @@ details p{color:var(--dim);padding:0 0 20px}
 .cta p{margin-top:12px;font-weight:500;max-width:46ch}
 .cta .btn{background:var(--acc-ink);color:var(--acc);font-size:18px;padding:18px 28px}
 .cta .btn:hover{box-shadow:0 12px 30px rgba(16,20,10,.35)}
+.brief{margin:96px 0 0;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
+.brief h2{max-width:14ch}.brief .l p{color:var(--dim);margin-top:14px;max-width:40ch}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--dim)}
+input[type=text],textarea{font:inherit;color:var(--ink);background:#0d0f0c;border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;outline:0;transition:border-color .2s}
+input[type=text]:focus,textarea:focus{border-color:var(--acc)}
+textarea{min-height:92px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{display:block}.chips input{position:absolute;opacity:0}
+.chips span{display:block;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;color:var(--ink);transition:.2s}
+.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+form .btn{border:0;font:inherit;font-weight:800;justify-content:center}
+form small{color:var(--dim)}
+@media(max-width:940px){.brief{grid-template-columns:1fr}}
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:34px 0 44px}
 
 @media(max-width:940px){nav{display:none}.lang{margin-left:auto}.srv,.grid{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.cta{grid-template-columns:1fr}.w.wide{flex-direction:column}.w.wide .t{border-left:0;border-top:1px solid var(--line);padding:20px}}
@@ -153,7 +168,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   <span class="pill"><b></b><span data-i="pill"></span></span>
   <h1 data-i="h1"></h1>
   <p class="lead" data-i="lead"></p>
-  <div class="row"><a class="btn" href="https://t.me/Web_build_uz" data-i="demo"></a><a class="btn line" href="#works" data-i="see"></a></div>
+  <div class="row"><a class="btn" href="#brief" data-i="demo"></a><a class="btn line" href="#works" data-i="see"></a></div>
   <div class="stats">
     <div><div class="num">16</div><span data-i="st1"></span></div>
     <div><div class="num">$0</div><span data-i="st2"></span></div>
@@ -189,6 +204,19 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:
   <div class="head"><div><div class="eyebrow" data-i="e4"></div><h2 data-i="h_faq"></h2></div></div>
   <div class="faq" data-i="faq"></div>
 </section>
+
+<div class="brief" id="brief"><div class="l"><div class="eyebrow" data-i="e5"></div><h2 data-i="b_h"></h2><p data-i="b_p"></p></div>
+<form id="f">
+  <label><span data-i="f_name"></span><input type="text" name="name" required maxlength="60"></label>
+  <label><span data-i="f_biz"></span><input type="text" name="biz" required maxlength="120"></label>
+  <label><span data-i="f_link"></span><input type="text" name="link" maxlength="120"></label>
+  <label><span data-i="f_need"></span><div class="chips">
+    <label><input type="checkbox" name="need" value="0"><span data-i="s1"></span></label>
+    <label><input type="checkbox" name="need" value="1"><span data-i="s2"></span></label>
+    <label><input type="checkbox" name="need" value="2"><span data-i="s3"></span></label></div></label>
+  <label><span data-i="f_note"></span><textarea name="note" maxlength="500"></textarea></label>
+  <button class="btn" data-i="f_send"></button><small data-i="f_hint"></small>
+</form></div>
 
 <div class="cta"><div><h2 data-i="cta_h"></h2><p data-i="cta_p"></p></div><a class="btn" href="https://t.me/Web_build_uz" data-i="write"></a></div>
 <footer><span>© 2026 Web Build · <span data-i="city"></span></span><a href="https://t.me/Web_build_uz">Telegram: @Web_build_uz</a></footer>
@@ -231,6 +259,7 @@ const T={ru:{n1:'Услуги',n2:'Работы',n3:'Как работаем',n4
  steps:[['Вы пишете','Что продаёте и как сейчас принимаете заказы.'],['Мы делаем демо','Бесплатно, с вашими товарами и ценами.'],['Вы смотрите','Говорите, что поменять. Не понравилось — ничего не должны.'],['Запуск','После оплаты передаём полный доступ и помогаем начать.']],
  e4:'Вопросы',h_faq:'Что спрашивают чаще всего',
  faq:[['Демо правда бесплатное?','Да. Мы делаем рабочий пример с вашими товарами. Если не подошло, вы ничего не платите.'],['У нас все заказы идут через директ. Это надо менять?','Нет. Директ остаётся, а сайт или бот берёт на себя вопросы о цене, размере и наличии и собирает заказ в готовое сообщение.'],['Кому принадлежит сайт или бот после оплаты?','Вам. Мы передаём полный доступ.'],['Почему в портфолио много демо?','Мы молодая студия и показываем всё как есть. Демо в портфолио — это настоящие заказы на пробу: часть заказчиков ещё решает, часть не купила.']],
+ e5:'Анкета',b_h:'Расскажите о своём деле',b_p:'Заполните пять полей. Кнопка откроет Telegram с готовым сообщением, вам останется нажать «Отправить».',f_name:'Как вас зовут',f_biz:'Чем занимаетесь, что продаёте',f_link:'Instagram или Telegram-канал (если есть)',f_need:'Что нужно',f_note:'Пожелания',f_send:'Отправить в Telegram',f_hint:'Данные никуда не сохраняются, они уходят только в ваш Telegram.',f_tpl:['Здравствуйте! Заявка с сайта Web Build.','Имя','Бизнес','Ссылка','Нужно','Пожелания','Хочу бесплатное демо.'],
  cta_h:'Заказы всё ещё идут через директ?',cta_p:'Напишите нам, и мы покажем, как это будет выглядеть у вас. Бесплатно.',city:'Ташкент'},
 uz:{n1:'Xizmatlar',n2:'Ishlar',n3:'Jarayon',n4:'Savollar',write:'Telegramda yozish',pill:'Yangi loyihalar qabul qilamiz',
  h1:'Siz uchun <em>buyurtma qabul qiladigan</em> sayt, bot va ilovalar',
@@ -247,6 +276,7 @@ uz:{n1:'Xizmatlar',n2:'Ishlar',n3:'Jarayon',n4:'Savollar',write:'Telegramda yozi
  steps:[['Siz yozasiz','Nima sotasiz va buyurtmalarni qanday qabul qilasiz.'],['Biz demo qilamiz','Bepul, sizning mahsulot va narxlaringiz bilan.'],['Siz ko‘rasiz','Nimani o‘zgartirishni aytasiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Ishga tushirish','To‘lovdan so‘ng to‘liq kirishni beramiz va boshlashga yordam beramiz.']],
  e4:'Savollar',h_faq:'Eng ko‘p so‘raladigan savollar',
  faq:[['Demo rostdan bepulmi?','Ha. Mahsulotlaringiz bilan ishlaydigan namuna qilamiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Bizda buyurtmalar direkt orqali. Buni o‘zgartirish kerakmi?','Yo‘q. Direkt qoladi, sayt yoki bot esa narx, o‘lcham va mavjudlik haqidagi savollarga javob beradi va buyurtmani tayyor xabarga yig‘adi.'],['To‘lovdan keyin sayt yoki bot kimniki?','Sizniki. To‘liq kirishni topshiramiz.'],['Nega portfolioda demolar ko‘p?','Biz yosh studiyamiz va hammasini boricha ko‘rsatamiz. Portfoliodagi demolar haqiqiy sinov buyurtmalari: ba’zi buyurtmachilar hali o‘ylayapti, ba’zilari sotib olmagan.']],
+ e5:'Anketa',b_h:'Ishingiz haqida yozing',b_p:'Beshta maydonni to‘ldiring. Tugma Telegramni tayyor xabar bilan ochadi, sizga faqat «Yuborish»ni bosish qoladi.',f_name:'Ismingiz',f_biz:'Nima bilan shug‘ullanasiz, nima sotasiz',f_link:'Instagram yoki Telegram-kanal (bo‘lsa)',f_need:'Nima kerak',f_note:'Istaklar',f_send:'Telegramga yuborish',f_hint:'Ma’lumot hech qayerda saqlanmaydi, faqat Telegramingizga o‘tadi.',f_tpl:['Assalomu alaykum! Web Build saytidan ariza.','Ism','Biznes','Havola','Kerak','Istaklar','Bepul demo xohlayman.'],
  cta_h:'Buyurtmalar hali ham direkt orqalimi?',cta_p:'Bizga yozing, sizda qanday ko‘rinishini ko‘rsatamiz. Bepul.',city:'Toshkent'}};
 let L=localStorage.lcl||'ru';
 const $=s=>document.querySelector(s);
@@ -263,6 +293,10 @@ function render(){
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b){L=localStorage.lcl=b.dataset.l;render()}});
 const wide=W.filter(w=>!w.ph).map(w=>`<img src="img/${w.img}.jpg" alt="">`);
 $('#t1').innerHTML=[...wide,...wide].join('');$('#t2').innerHTML=[...wide.slice().reverse(),...wide.slice().reverse()].join('');
+$('#f').addEventListener('submit',e=>{e.preventDefault();const t=T[L],d=new FormData(e.target),p=t.f_tpl,
+ need=d.getAll('need').map(i=>[t.s1,t.s2,t.s3][i]).join(', '),r=[p[0],'',p[1]+': '+d.get('name').trim(),p[2]+': '+d.get('biz').trim()];
+ if(d.get('link').trim())r.push(p[3]+': '+d.get('link').trim());if(need)r.push(p[4]+': '+need);if(d.get('note').trim())r.push(p[5]+': '+d.get('note').trim());r.push('',p[6]);
+ location.href='https://t.me/Web_build_uz?text='+encodeURIComponent(r.join('\n'))});
 render();
 </script>
 </body>
