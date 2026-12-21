@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Build — сайты, Telegram-боты и приложения в Ташкенте</title>
+<meta name="description" content="Делаем сайты, Telegram-боты и приложения для Google Play. Сначала бесплатное демо под ваш бизнес, оплата только если понравится.">
+<meta property="og:title" content="Web Build — сайты, боты и приложения">
+<meta property="og:description" content="Сначала бесплатное демо. Оплата только если понравится.">
+<meta property="og:image" content="https://localconsole.github.io/portfolio/img/savat.jpg">
+<meta name="theme-color" content="#f6f3ec">
+<style>
+:root{--bg:#f6f3ec;--ink:#17201b;--dim:#5d6a62;--line:#dcd6c8;--card:#fffdf8;--acc:#0f6b46;--acc-ink:#fff}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",Inter,Roboto,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;transition:transform .15s,background .15s}
+.btn:hover{background:#0c5939;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--card)}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-.03em;max-width:15ch}
+.hero p{font-size:20px;color:var(--dim);max-width:52ch;margin:22px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:56px 0 8px}
+.sub{color:var(--dim);margin-bottom:24px;max-width:60ch}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.price b{display:block;font-size:30px;letter-spacing:-.02em;margin:6px 0}
+.price small{color:var(--dim);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.work{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.work:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(23,32,27,.12)}
+.shot{aspect-ratio:16/10;overflow:hidden;background:#e9e4d7}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.work:hover img{transform:scale(1.03)}
+.work div.t{padding:16px 18px 18px}
+.work h3{font-size:19px;letter-spacing:-.01em}
+.work p{color:var(--dim);font-size:15px;margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+.steps li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}
+.steps li:before{content:counter(s);display:block;font-weight:800;font-size:28px;color:var(--acc);margin-bottom:6px}
+.cta{background:var(--ink);color:#f6f3ec;border-radius:24px;padding:44px 32px;margin:64px 0 40px;text-align:center}
+.cta h2{margin:0 0 10px}
+.cta p{color:#b9c4bc;margin-bottom:24px}
+.cta .btn{background:#f6f3ec;color:var(--ink)}
+.cta .btn:hover{background:#fff}
+footer{color:var(--dim);font-size:14px;padding:0 0 40px}
+@media(max-width:860px){.grid,.prices{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid,.prices,.steps{grid-template-columns:1fr}.hero{padding:32px 0 24px}.btn{width:100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#">Web<span>Build</span></a>
+  <a class="btn ghost" href="https://t.me/Web_build_uz">Написать в Telegram</a>
+</header>
+
+<section class="hero">
+  <h1>Сайты, боты и приложения для вашего бизнеса</h1>
+  <p>Сначала делаем бесплатное демо под ваш магазин или услугу. Вы смотрите его на своём телефоне и платите, только если понравилось.</p>
+  <div class="row">
+    <a class="btn" href="https://t.me/Web_build_uz">Заказать бесплатное демо</a>
+    <a class="btn ghost" href="#works">Посмотреть работы</a>
+  </div>
+</section>
+
+<section>
+  <h2>Цены</h2>
+  <p class="sub">Цена зависит от объёма, о ней можно договориться. После оплаты передаём полный доступ.</p>
+  <div class="prices">
+    <div class="price"><span class="tag">Telegram-бот</span><b>от $25</b><small>Каталог, заказы, запись клиентов, ответы на частые вопросы.</small></div>
+    <div class="price"><span class="tag">Сайт</span><b>от $150</b><small>Каталог с ценами и размерами, корзина, несколько языков, заявка в Telegram.</small></div>
+    <div class="price"><span class="tag">Приложение Android</span><b>от $300</b><small>Ваш магазин или сервис в Google Play.</small></div>
+  </div>
+</section>
+
+<section id="works">
+  <h2>Работы</h2>
+  <p class="sub">Каждую можно открыть и потрогать. Магазины удобнее смотреть с телефона.</p>
+  <div class="grid">
+    <a class="work" href="https://localconsole.github.io/original/"><div class="shot"><img src="img/original.jpg" alt="Сайт супермаркета" loading="lazy"></div><div class="t"><span class="tag">Бот, мини-приложение, касса</span><h3>Супермаркет</h3><p>Заказ в Telegram, планшет кассы и панель администратора.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/korzini/"><div class="shot"><img src="img/savat.jpg" alt="Сайт доставки фруктов" loading="lazy"></div><div class="t"><span class="tag">Интернет-магазин</span><h3>Доставка фруктов и сухофруктов</h3><p>Каталог, подарочные корзины, три языка.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/Local-Hotel/"><div class="shot"><img src="img/hotel.jpg" alt="Сайт отеля" loading="lazy"></div><div class="t"><span class="tag">Сайт с бронированием</span><h3>Апартаменты в Ташкенте</h3><p>Номера, даты заезда, заявка на бронь.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/yapraq/"><div class="shot"><img src="img/yapraq.jpg" alt="Магазин текстиля" loading="lazy"></div><div class="t"><span class="tag">Магазин в телефоне</span><h3>Домашний текстиль</h3><p>Розница и опт, выбор расцветки, четыре языка.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/lovestory-demo/"><div class="shot"><img src="img/lovestory.jpg" alt="Магазин пижам" loading="lazy"></div><div class="t"><span class="tag">Магазин в телефоне</span><h3>Пижамы и бельё</h3><p>Цвет и размер, скидка на вторую вещь считается сама.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/mila/"><div class="shot"><img src="img/mila.jpg" alt="Магазин детской одежды" loading="lazy"></div><div class="t"><span class="tag">Интернет-магазин</span><h3>Детская одежда</h3><p>Каталог, подбор размера по росту, заказ в Telegram.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/Antel-art/"><div class="shot"><img src="img/antel.jpg" alt="Сайт типографии" loading="lazy"></div><div class="t"><span class="tag">Сайт компании</span><h3>Реклама и печать</h3><p>Каталог услуг, блог, заявка в один клик.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/Adinora-Agensy/"><div class="shot"><img src="img/adinora.jpg" alt="Сайт кастинг-агентства" loading="lazy"></div><div class="t"><span class="tag">Сайт с базой и входом</span><h3>Кастинг-агентство</h3><p>База моделей и актёров, регистрация, три языка.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/renessans3/"><div class="shot"><img src="img/renessans.jpg" alt="Сайт учебного центра" loading="lazy"></div><div class="t"><span class="tag">Сайт с тестами</span><h3>Учебный центр</h3><p>Курсы, онлайн-тест, запись на пробный урок.</p></div></a>
+  </div>
+</section>
+
+<section>
+  <h2>Боты, которые уже работают</h2>
+  <p class="sub">Откройте в Telegram и попробуйте сами.</p>
+  <div class="prices">
+    <a class="price work" style="padding:22px" href="https://t.me/navbatonline_bot"><span class="tag">Запись клиентов</span><h3>Navbat</h3><small>Мастер выставляет свободное время, клиент записывается сам, бот напоминает.</small></a>
+    <a class="price work" style="padding:22px" href="https://t.me/Multi_level_bot"><span class="tag">Обучение</span><h3>Multilevel Speaking</h3><small>Тренажёр устного экзамена: вопросы, запись ответа, оценка.</small></a>
+    <a class="price work" style="padding:22px" href="https://olim-polvon.com"><span class="tag">Сайт и бот</span><h3>Olim Polvon</h3><small>Сайт с заявками и бот, который принимает их в Telegram.</small></a>
+  </div>
+</section>
+
+<section>
+  <h2>Как мы работаем</h2>
+  <ol class="steps" style="padding:0;margin-top:20px">
+    <li><b>Вы пишете</b><br>Что продаёте и как сейчас принимаете заказы.</li>
+    <li><b>Мы делаем демо</b><br>Бесплатно, с вашими товарами и ценами.</li>
+    <li><b>Вы смотрите</b><br>Говорите, что поменять. Не понравилось — ничего не должны.</li>
+    <li><b>Запуск</b><br>После оплаты передаём полный доступ и помогаем начать.</li>
+  </ol>
+</section>
+
+<section class="cta">
+  <h2>Заказы всё ещё идут через директ?</h2>
+  <p>Напишите нам, и мы покажем, как это будет выглядеть у вас.</p>
+  <a class="btn" href="https://t.me/Web_build_uz">Написать в Telegram</a>
+</section>
+
+<footer>Web Build, Ташкент · Telegram: @Web_build_uz</footer>
+</div>
+</body>
+</html>
