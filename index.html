@@ -40,6 +40,7 @@ h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:56px 0 8px}
 .shot{aspect-ratio:16/10;overflow:hidden;background:#e9e4d7}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
 .work:hover img{transform:scale(1.03)}
+.work.big{grid-column:span 2}.work.big .shot{aspect-ratio:auto;flex:1;min-height:260px}.phone .shot{aspect-ratio:4/5}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.soon{display:inline-block;background:#e7f1ea;color:var(--acc);font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;margin-left:6px;vertical-align:middle}
 .work div.t{padding:16px 18px 18px}
 .work h3{font-size:19px;letter-spacing:-.01em}
 .work p{color:var(--dim);font-size:15px;margin-top:4px}
@@ -53,8 +54,8 @@ h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;margin:56px 0 8px}
 .cta .btn{background:#f6f3ec;color:var(--ink)}
 .cta .btn:hover{background:#fff}
 footer{color:var(--dim);font-size:14px;padding:0 0 40px}
-@media(max-width:860px){.grid,.prices{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.grid,.prices,.steps{grid-template-columns:1fr}.hero{padding:32px 0 24px}.btn{width:100%;text-align:center}}
+@media(max-width:860px){.g4{grid-template-columns:1fr 1fr}.grid,.prices{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.work.big{grid-column:auto}.g2,.g4{grid-template-columns:1fr}.grid,.prices,.steps{grid-template-columns:1fr}.hero{padding:32px 0 24px}.btn{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
 </head>
@@ -88,6 +89,8 @@ footer{color:var(--dim);font-size:14px;padding:0 0 40px}
   <h2>Работы</h2>
   <p class="sub">Каждую можно открыть и потрогать. Магазины удобнее смотреть с телефона.</p>
   <div class="grid">
+    <a class="work big" href="https://olim-polvon.com"><div class="shot"><img src="img/olim.jpg" alt="Сайт ресторана" loading="lazy"></div><div class="t"><span class="tag">Сайт и бот ресторана</span><h3>Olim Polvon</h3><p>Меню, бронь стола, помощник по блюдам. Заявки приходят в Telegram.</p></div></a>
+    <a class="work" href="https://localconsole.github.io/Riviera/"><div class="shot"><img src="img/riviera.jpg" alt="Сайт катка" loading="lazy"></div><div class="t"><span class="tag">Сайт с бронью</span><h3>Каток Riviera Ice</h3><p>Сеансы, абонементы, загрузка льда на сейчас.</p></div></a>
     <a class="work" href="https://localconsole.github.io/original/"><div class="shot"><img src="img/original.jpg" alt="Сайт супермаркета" loading="lazy"></div><div class="t"><span class="tag">Бот, мини-приложение, касса</span><h3>Супермаркет</h3><p>Заказ в Telegram, планшет кассы и панель администратора.</p></div></a>
     <a class="work" href="https://localconsole.github.io/korzini/"><div class="shot"><img src="img/savat.jpg" alt="Сайт доставки фруктов" loading="lazy"></div><div class="t"><span class="tag">Интернет-магазин</span><h3>Доставка фруктов и сухофруктов</h3><p>Каталог, подарочные корзины, три языка.</p></div></a>
     <a class="work" href="https://localconsole.github.io/Local-Hotel/"><div class="shot"><img src="img/hotel.jpg" alt="Сайт отеля" loading="lazy"></div><div class="t"><span class="tag">Сайт с бронированием</span><h3>Апартаменты в Ташкенте</h3><p>Номера, даты заезда, заявка на бронь.</p></div></a>
@@ -101,12 +104,22 @@ footer{color:var(--dim);font-size:14px;padding:0 0 40px}
 </section>
 
 <section>
-  <h2>Боты, которые уже работают</h2>
-  <p class="sub">Откройте в Telegram и попробуйте сами.</p>
-  <div class="prices">
-    <a class="price work" style="padding:22px" href="https://t.me/navbatonline_bot"><span class="tag">Запись клиентов</span><h3>Navbat</h3><small>Мастер выставляет свободное время, клиент записывается сам, бот напоминает.</small></a>
-    <a class="price work" style="padding:22px" href="https://t.me/Multi_level_bot"><span class="tag">Обучение</span><h3>Multilevel Speaking</h3><small>Тренажёр устного экзамена: вопросы, запись ответа, оценка.</small></a>
-    <a class="price work" style="padding:22px" href="https://olim-polvon.com"><span class="tag">Сайт и бот</span><h3>Olim Polvon</h3><small>Сайт с заявками и бот, который принимает их в Telegram.</small></a>
+  <h2>Telegram-боты</h2>
+  <p class="sub">Оба работают. Откройте в Telegram и попробуйте сами.</p>
+  <div class="g2">
+    <a class="work phone" href="https://t.me/navbatonline_bot"><div class="shot"><img src="img/navbat.jpg" alt="Бот записи клиентов" loading="lazy"></div><div class="t"><span class="tag">Запись клиентов</span><h3>Navbat</h3><p>Страница мастера с услугами и ценами. Клиент сам выбирает время, бот напоминает о визите.</p></div></a>
+    <a class="work phone" href="https://t.me/navbatonline_bot"><div class="shot"><img src="img/navbat-panel.jpg" alt="Панель мастера" loading="lazy"></div><div class="t"><span class="tag">Панель владельца</span><h3>Navbat: кабинет мастера</h3><p>Записи по дням, часы работы, услуги, QR-код для клиентов.</p></div></a>
+  </div>
+</section>
+
+<section>
+  <h2>Свои продукты</h2>
+  <p class="sub">Делаем не только на заказ. Эти проекты наши, они скоро выйдут в Google Play.</p>
+  <div class="g4">
+    <a class="work" href="https://t.me/Multi_level_bot"><div class="shot"><img src="img/multilevel.jpg" alt="Multilevel Speaking" loading="lazy"></div><div class="t"><span class="tag">Обучение <span class="soon">скоро в Play</span></span><h3>Multilevel Speaking</h3><p>Тренажёр устного экзамена: вопросы, запись ответа, разбор.</p></div></a>
+    <a class="work" href="https://t.me/navbatonline_bot"><div class="shot"><img src="img/navbat.jpg" alt="Navbat" loading="lazy"></div><div class="t"><span class="tag">Сервис записи <span class="soon">скоро в Play</span></span><h3>Navbat</h3><p>Запись к мастерам в одном приложении.</p></div></a>
+    <a class="work" href="https://t.me/LocalConsole"><div class="shot"><img src="img/chesshaos.jpg" alt="Игра ChessHaos" loading="lazy"></div><div class="t"><span class="tag">Игра · Android и ПК</span><h3>ChessHaos</h3><p>Шахматы с 17 режимами, до четырёх игроков, игра по Wi-Fi.</p></div></a>
+    <a class="work" href="https://t.me/LocalConsole"><div class="shot"><img src="img/lasthaos.jpg" alt="Игра LastHaos" loading="lazy"></div><div class="t"><span class="tag">Игра · Android и ПК</span><h3>LastHaos</h3><p>Шутер с карточками усилений, до 16 игроков по сети.</p></div></a>
   </div>
 </section>
 
