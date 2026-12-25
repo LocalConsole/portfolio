@@ -3,300 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Web Build — студия сайтов, Telegram-ботов и приложений, Ташкент</title>
-<meta name="description" content="Студия Web Build: сайты, Telegram-боты и приложения для Google Play. Сначала бесплатное демо под ваш бизнес, оплата только если понравится.">
-<meta property="og:title" content="Web Build — сайты, боты и приложения">
-<meta property="og:description" content="Сначала бесплатное демо. Оплата только если понравится.">
-<meta property="og:image" content="https://localconsole.github.io/portfolio/img/olim.jpg">
-<meta name="theme-color" content="#0d0f0c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>Web Build: сайты, Telegram-боты и приложения, Ташкент</title>
+<meta name="description" content="Делаем сайты, Telegram-ботов и приложения для магазинов, кафе и отелей. Сначала бесплатный пример с вашими товарами.">
+<meta property="og:title" content="Web Build: сайты и Telegram-боты">
+<meta property="og:description" content="Сначала бесплатный пример с вашими товарами. Бот от $50, сайт от $150.">
+<meta property="og:image" content="https://localconsole.github.io/portfolio/img/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241503'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' text-anchor='middle' fill='%23e3ab4b'%3EWB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0f0c;--bg2:#141712;--card:#191d17;--line:#2a3027;--ink:#f1f4ec;--dim:#9aa493;--acc:#c6f24e;--acc-ink:#10140a;--warm:#ff8a4c}
+@property --bg{syntax:'<color>';inherits:true;initial-value:#e3ab4b}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#241503}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
-h1,h2,.num,.logo{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.03em}
-
-.top{position:sticky;top:0;z-index:20;background:rgba(13,15,12,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:22px;height:68px}
-.logo{font-weight:800;font-size:19px;display:flex;align-items:center;gap:10px}
-.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center}
-.logo i:before{content:"";width:12px;height:12px;border:3px solid var(--acc-ink);border-right-color:transparent;border-radius:50%;transform:rotate(-45deg)}
-nav{display:flex;gap:22px;margin-left:auto;font-weight:500;color:var(--dim);font-size:15px}
-nav a{position:relative;padding:6px 0}
-nav a:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc);transition:width .25s}
-nav a:hover{color:var(--ink)}nav a:hover:after{width:100%}
-.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;font-size:13px;font-weight:700}
-.lang button{all:unset;cursor:pointer;padding:5px 11px;border-radius:99px;color:var(--dim)}
-.lang button.on{background:var(--ink);color:var(--bg)}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-ink);font-weight:800;padding:14px 22px;border-radius:14px;transition:transform .15s,box-shadow .2s;cursor:pointer}
-.btn:after{content:"→";transition:transform .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.45)}
-.btn:hover:after{transform:translateX(4px)}
-.btn:active{transform:translateY(0)}
-.btn.sm{padding:10px 16px;border-radius:12px;font-size:15px}
-.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.line:hover{box-shadow:none;border-color:var(--ink)}
-
-.hero{position:relative;padding:76px 0 30px}
-.hero:before{content:"";position:absolute;inset:-120px 0 auto 0;height:620px;background:radial-gradient(600px 320px at 78% 30%,rgba(198,242,78,.16),transparent 70%),radial-gradient(500px 300px at 10% 0,rgba(255,138,76,.10),transparent 70%);pointer-events:none}
-.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700;color:var(--dim)}
-.pill b{width:8px;height:8px;border-radius:50%;background:var(--acc)}
-h1{font-size:clamp(36px,6.6vw,84px);line-height:1.02;font-weight:800;margin:22px 0;max-width:14ch}
-h1 em{font-style:normal;color:var(--acc)}
-.hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--dim);max-width:54ch;margin-bottom:30px}
-.row{display:flex;gap:12px;flex-wrap:wrap}
-.enter>*{opacity:0;transform:translateY(18px);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
-.enter>*:nth-child(2){animation-delay:.08s}.enter>*:nth-child(3){animation-delay:.16s}.enter>*:nth-child(4){animation-delay:.24s}.enter>*:nth-child(5){animation-delay:.32s}
-@keyframes in{to{opacity:1;transform:none}}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:20px;background:var(--bg2);overflow:hidden}
-.stats div{padding:22px 24px;border-right:1px solid var(--line)}
-.stats div:last-child{border:0}
-.num{font-size:clamp(26px,3.4vw,40px);font-weight:800;color:var(--acc)}
-.stats span{display:block;color:var(--dim);font-size:14px;margin-top:2px}
-
-.tape{margin:54px 0 0;display:grid;gap:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tape .line{display:flex;gap:16px;width:max-content;animation:run 60s linear infinite}
-.tape .line.rev{animation-direction:reverse;animation-duration:72s}
-.tape:hover .line{animation-play-state:paused}
-.tape img{height:190px;width:auto;border-radius:14px;border:1px solid var(--line);display:block}
-@keyframes run{to{transform:translateX(-50%)}}
-
-section{padding:92px 0 0}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.eyebrow{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
-h2{font-size:clamp(28px,4.4vw,52px);line-height:1.05;font-weight:800;max-width:18ch}
-.head p{color:var(--dim);max-width:46ch}
-
-.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.s{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:transform .2s,border-color .2s}
-.s:hover{transform:translateY(-4px);border-color:var(--acc)}
-.s svg{width:44px;height:44px;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
-.s h3{font-size:22px;font-weight:800}
-.s .from{font-family:Unbounded;font-size:30px;font-weight:800;margin:10px 0 12px}
-.s .from small{font:500 15px Manrope;color:var(--dim);margin-right:6px}
-.s ul{list-style:none;padding:0;color:var(--dim);font-size:15.5px}
-.s li{padding:7px 0 7px 22px;border-top:1px solid var(--line);position:relative}
-.s li:before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border-radius:2px;background:var(--acc)}
-
-.grp{margin-top:54px}
-.grp:first-of-type{margin-top:0}
-.grp h3.g{font-family:Unbounded;font-size:clamp(20px,2.6vw,28px);letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.grp h3.g i{font:800 13px Manrope;font-style:normal;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:3px 10px}
-.grp>p{color:var(--dim);max-width:70ch;margin:8px 0 22px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.w{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
-.w:hover{transform:translateY(-4px);border-color:#4a5444}
-.w.wide{grid-column:1/-1;flex-direction:row}
-.w.wide .frame{flex:1.5}.w.wide .t{flex:1;border-top:0;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;padding:34px}
-.w.wide h3{font-size:30px}.w.wide p{font-size:17px}
-.frame{position:relative;background:#0a0c09;padding:34px 14px 0;overflow:hidden;flex:1}
-.frame:before{content:"";position:absolute;left:16px;top:13px;width:9px;height:9px;border-radius:50%;background:#ff5f57;box-shadow:15px 0 #febc2e,30px 0 #28c840}
-.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-radius:10px 10px 0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.w:hover .frame img{transform:scale(1.03)}
-.frame.ph{padding:22px 0 0;display:grid;place-items:end center;background:radial-gradient(260px 200px at 50% 100%,rgba(198,242,78,.14),transparent),#0a0c09}
-.frame.ph:before{display:none}
-.frame.ph img{width:56%;aspect-ratio:9/14;border:6px solid #23271f;border-bottom:0;border-radius:26px 26px 0 0}
-.open{position:absolute;right:14px;top:8px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:13px;padding:5px 11px;border-radius:99px;opacity:0;transform:translateY(-6px);transition:.25s}
-.w:hover .open{opacity:1;transform:none}
-.w .t{padding:18px 20px 20px;border-top:1px solid var(--line)}
-.tag{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
-.badge{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;margin:0 0 8px;letter-spacing:.02em}
-.badge.live{background:rgba(198,242,78,.16);color:var(--acc)}
-.badge.demo{background:rgba(255,255,255,.08);color:var(--dim)}
-.badge.soon{background:rgba(255,138,76,.14);color:var(--warm)}
-.w h3{font-size:20px;font-weight:800;margin:6px 0 4px}
-.w p{color:var(--dim);font-size:15px}
-
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:n;padding:0}
-.steps li{list-style:none;counter-increment:n;border-top:2px solid var(--line);padding-top:18px;position:relative}
-.steps li:before{content:"0" counter(n);font-family:Unbounded;font-weight:800;font-size:15px;color:var(--acc);display:block;margin-bottom:10px}
-.steps li:after{content:"";position:absolute;top:-2px;left:0;width:44px;height:2px;background:var(--acc)}
-.steps b{display:block;font-size:19px;margin-bottom:4px}
-.steps span{color:var(--dim);font-size:15.5px}
-
-.faq{display:grid;gap:10px;max-width:860px}
-details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px}
-summary{cursor:pointer;list-style:none;font-weight:800;font-size:18px;padding:18px 0;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--acc);font-size:24px;line-height:1;transition:transform .2s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--dim);padding:0 0 20px}
-
-.cta{margin:96px 0 0;background:var(--acc);color:var(--acc-ink);border-radius:30px;padding:clamp(34px,6vw,70px);display:grid;grid-template-columns:1.4fr auto;gap:30px;align-items:center}
-.cta h2{max-width:16ch}
-.cta p{margin-top:12px;font-weight:500;max-width:46ch}
-.cta .btn{background:var(--acc-ink);color:var(--acc);font-size:18px;padding:18px 28px}
-.cta .btn:hover{box-shadow:0 12px 30px rgba(16,20,10,.35)}
-.brief{margin:96px 0 0;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(24px,5vw,56px);display:grid;grid-template-columns:1fr 1.1fr;gap:40px}
-.brief h2{max-width:14ch}.brief .l p{color:var(--dim);margin-top:14px;max-width:40ch}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--dim)}
-input[type=text],textarea{font:inherit;color:var(--ink);background:#0d0f0c;border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%;outline:0;transition:border-color .2s}
-input[type=text]:focus,textarea:focus{border-color:var(--acc)}
-textarea{min-height:92px;resize:vertical}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chips label{display:block}.chips input{position:absolute;opacity:0}
-.chips span{display:block;cursor:pointer;border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;color:var(--ink);transition:.2s}
-.chips input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.chips input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
-form .btn{border:0;font:inherit;font-weight:800;justify-content:center}
-form small{color:var(--dim)}
-@media(max-width:940px){.brief{grid-template-columns:1fr}}
-footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim);font-size:14px;padding:34px 0 44px}
-
-@media(max-width:940px){nav{display:none}.lang{margin-left:auto}.srv,.grid{grid-template-columns:1fr 1fr}.steps,.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.cta{grid-template-columns:1fr}.w.wide{flex-direction:column}.w.wide .t{border-left:0;border-top:1px solid var(--line);padding:20px}}
-@media(max-width:600px){.srv,.grid,.steps{grid-template-columns:1fr}.top .btn{display:none}.hero{padding-top:44px}.hero .btn{width:100%;justify-content:center}.tape img{height:130px}section{padding-top:68px}.w.wide h3{font-size:22px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.enter>*{opacity:1;transform:none}}
+html{background:var(--bg);color:var(--ink);transition:--bg .55s ease,--ink .3s ease}
+body{font:400 18px/1.45 "Golos Text",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.one{min-height:100svh;padding:0 56px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:84px 1fr;column-gap:64px;overflow:hidden;position:relative}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:32px;font-size:17px}
+.top b{white-space:nowrap;font-weight:600;font-size:21px;letter-spacing:-.02em;margin-right:auto}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;gap:4px}.lang button{padding:10px 8px;opacity:.8}.lang [aria-pressed=true]{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.txt{display:flex;flex-direction:column;justify-content:center;padding:8px 0 40px;position:relative;z-index:2}
+h1{font-weight:600;font-size:clamp(38px,4.05vw,60px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.txt p{margin-top:20px;max-width:33em;text-wrap:pretty}
+.go{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:16px 24px;border-radius:12px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.list{list-style:none;padding:0;margin-top:36px}
+.list button{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:16px;text-align:left;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}
+.list span{font-weight:500;font-size:25px;line-height:1.25;letter-spacing:-.02em;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.list small{font-size:16px}
+.list [aria-pressed=false]:hover span{transform:translateX(8px)}
+.list [aria-pressed=true] span{font-weight:600;transform:translateX(26px)}
+.list [aria-pressed=true]::before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ink);align-self:center}
+.show{position:relative;min-width:0}
+.desk{position:absolute;left:130px;top:3%;bottom:176px;width:1060px;max-height:663px;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -20px rgb(0 0 0/.45);background:#fff}
+.desk img,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph{--s:.8;position:absolute;left:0;bottom:46px;width:calc(390px*var(--s) + 20px);height:calc(844px*var(--s) + 20px);max-height:none;background:#141314;border-radius:46px;padding:10px;box-shadow:0 34px 60px -16px rgb(0 0 0/.55)}
+.ph>div{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#fff}
+.ph iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(var(--s));transform-origin:0 0;opacity:0;transition:opacity .35s}
+.ph iframe.ok{opacity:1}
+.ph a{position:absolute;inset:0;display:none}
+.note{position:absolute;left:calc(390px*.8 + 46px);bottom:46px;height:112px;max-width:330px;font-size:17px}
+.note a{font-weight:600;text-underline-offset:4px}
+.in{animation:in .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@media (max-height:840px) and (min-width:1001px){.ph{--s:.7}.note{left:calc(390px*.7 + 46px)}.list button{padding:4px 0}.list{margin-top:24px}.list span{font-size:22px}}
+@media (max-width:1240px) and (min-width:1001px){.one{padding:0 36px;column-gap:40px;grid-template-columns:minmax(0,460px) minmax(0,1fr)}.ph{--s:.7}.note{left:calc(390px*.7 + 46px);max-width:260px}.desk{bottom:200px}.note{height:136px}}
+@media (max-width:1000px){
+ .one{display:block;padding:0 20px 36px;overflow:visible}
+ .top{height:64px;gap:14px}.top>a:not(.k){display:none}.top .k{padding:12px 0;font-size:16px}
+ .txt{display:contents}
+ h1{padding-top:14px;font-size:clamp(33px,9.4vw,56px)}
+ .txt p{margin-top:14px;font-size:17px}
+ .go{margin-top:20px}.btn{width:100%;text-align:center}
+ .list{display:flex;gap:8px;overflow-x:auto;margin:26px -20px 0;padding:0 20px 4px;scrollbar-width:none}
+ .list button{border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;white-space:nowrap;min-height:46px}
+ .list small{display:none}.list span,.list [aria-pressed=true] span{font-size:17px;font-weight:500;transform:none}
+ .list [aria-pressed=true]{background:var(--ink);color:var(--bg)}.list [aria-pressed=true]::before{display:none}
+ .show{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:20px}
+ .desk{display:none}
+ .ph{position:relative;left:auto;bottom:auto;--s:.76}.ph a{display:block}.ph iframe{display:none}
+ .note{position:static;height:auto;max-width:320px;text-align:center}
+}
+.w{padding:96px 56px;--bg:#fff;--ink:#17110f;background:var(--bg);color:var(--ink)}
+.w+.w{padding-top:0}
+h2{font-weight:600;font-size:clamp(32px,3.6vw,52px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.grp{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.grp+.grp{margin-top:88px}
+.grp header{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,1fr);gap:20px;align-items:end;margin-bottom:12px}
+.grp h2{grid-column:span 7}.grp header p{grid-column:8/-1;text-wrap:pretty}
+.t{--c:12;grid-column:span var(--c);background:var(--b);color:var(--i);text-decoration:none;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;height:520px;position:relative}
+.t h3{font-weight:600;font-size:28px;letter-spacing:-.03em;line-height:1.1}
+.t .a{padding:26px 28px 24px}.t .a p{margin-top:8px;font-size:17px;max-width:34em;text-wrap:pretty}
+.t .v{flex:1;position:relative;overflow:hidden;min-height:0}
+.t .v img{position:absolute;left:28px;top:6px;width:calc(100% - 28px);min-width:620px;border-radius:12px 0 0 0;box-shadow:0 18px 50px -12px rgb(0 0 0/.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.t:hover .v img{transform:translateY(-10px)}
+.t .v img.f{left:0;top:0;width:100%;height:100%;min-width:0;object-fit:cover;border-radius:0;box-shadow:none}
+.t .v img.c{object-fit:contain}
+.t:hover .v img.f{transform:scale(1.025)}
+.t .v img.m{min-width:0;width:270px;border-radius:26px;border:7px solid #141314;left:auto;right:36px;top:12px}
+.t .v img.m2{right:326px;top:70px}
+.t.big{height:620px;flex-direction:row}.t.big .a{width:38%;padding:36px;display:flex;flex-direction:column}.t.big h3{font-size:44px}.t.big .o{margin-top:auto}
+.t.big .v img{top:56px;left:0;width:auto;height:640px;max-width:none}.t.big .v img.m{height:auto;width:270px;left:auto;right:36px;top:150px}
+.t .o{font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.pr{margin-top:36px}
+.pr div{display:grid;grid-template-columns:4fr 5fr 3fr;gap:24px;align-items:baseline;border-top:1.5px solid var(--ink);padding:24px 0 28px}
+.pr b{font-weight:600;font-size:30px;letter-spacing:-.03em}.pr em{font-style:normal;font-weight:600;font-size:44px;letter-spacing:-.04em;text-align:right;line-height:1}
+.two{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+ol{padding:0;list-style:none;counter-reset:s}ol li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:14px 0}ol li::before{content:counter(s) ".";font-weight:600;font-size:22px}
+ol b{font-weight:600;font-size:22px;letter-spacing:-.02em;display:block}
+details{border-top:1.5px solid var(--ink)}summary{cursor:pointer;font-weight:600;font-size:21px;letter-spacing:-.02em;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:400;font-size:28px;line-height:1}details[open] summary::after{content:"\2212"}details p{padding:0 40px 24px 0;max-width:38em}
+.end{padding:96px 56px 40px}
+.end p{margin-top:18px;max-width:30em}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form label,form fieldset{display:grid;gap:7px;border:0;padding:0;min-width:0;font-size:17px}.full{grid-column:1/-1}
+input[type=text],textarea{font:inherit;color:inherit;width:100%;background:transparent;border:1.5px solid var(--ink);border-radius:12px;padding:13px 14px}textarea{min-height:96px;resize:vertical}
+.ch{display:flex;flex-wrap:wrap;gap:8px 24px}.ch label{display:flex;align-items:center;gap:10px;min-height:44px}.ch input{width:22px;height:22px;accent-color:var(--ink)}
+form .btn{border:0;font:inherit;font-weight:600;justify-self:start}
+footer{display:grid;grid-template-columns:7fr 5fr;gap:64px;margin-top:88px;border-top:1.5px solid var(--ink);padding-top:44px}
+footer h2,footer h3{font-weight:600;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.tg{display:inline-block;font-weight:600;font-size:clamp(34px,6vw,88px);letter-spacing:-.045em;line-height:1.1;margin-top:10px;text-decoration-thickness:3px;text-underline-offset:.13em}
+dl{margin-top:14px;display:grid;grid-template-columns:1fr auto;gap:10px 20px;font-size:20px}dt,dd{margin:0}dd{font-weight:600}
+.end .cp{margin-top:56px;max-width:none;font-size:16px}
+@media (max-width:1000px){
+ .w,.end{padding:64px 20px}.end{padding-bottom:32px}.w+.w{padding-top:0}
+ .grp{gap:14px}.grp+.grp{margin-top:60px}.grp header{display:block}.grp header p{margin-top:12px}
+ .t,.t.big{grid-column:1/-1;height:auto;flex-direction:column}.t .v,.t.big .v{flex:none;height:250px}.t .a,.t.big .a{padding:22px 20px 18px;width:auto;display:block}.t.big h3{font-size:34px}.t.big .o{display:inline-block;margin-top:12px}
+ .t .v img{left:20px;min-width:480px}.t.big .v{height:400px}.t.big .v img{top:10px;left:20px;height:380px}.t.big .v img.m,.t .v img.m{width:180px;right:20px;top:36px}.t .v img.m2{right:212px;top:70px}.t .v.ph2{height:340px}
+ footer{grid-template-columns:1fr;gap:36px;margin-top:60px}
+ .pr div{grid-template-columns:1fr auto;gap:8px 16px}.pr em{font-size:32px;grid-row:1;grid-column:2}.pr span{grid-column:1/-1}.pr b{font-size:25px}
+ .two{grid-template-columns:1fr;gap:28px}form{grid-template-columns:1fr}form .btn{justify-self:stretch}
+}
+@media (min-width:700px) and (max-width:1000px){.t:not(.big){grid-column:span 6}.t.solo{grid-column:1/-1!important}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){*,html{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap">
-  <a class="logo" href="#"><i></i>Web Build</a>
-  <nav><a href="#srv" data-i="n1"></a><a href="#works" data-i="n2"></a><a href="#how" data-i="n3"></a><a href="#faq" data-i="n4"></a></nav>
-  <div class="lang"><button data-l="ru">RU</button><button data-l="uz">UZ</button></div>
-  <a class="btn sm" href="https://t.me/Web_build_uz" data-i="write"></a>
-</div></div>
-
-<div class="wrap">
-<header class="hero enter">
-  <span class="pill"><b></b><span data-i="pill"></span></span>
-  <h1 data-i="h1"></h1>
-  <p class="lead" data-i="lead"></p>
-  <div class="row"><a class="btn" href="#brief" data-i="demo"></a><a class="btn line" href="#works" data-i="see"></a></div>
-  <div class="stats">
-    <div><div class="num">16</div><span data-i="st1"></span></div>
-    <div><div class="num">$0</div><span data-i="st2"></span></div>
-    <div><div class="num">3</div><span data-i="st3"></span></div>
-    <div><div class="num">100%</div><span data-i="st4"></span></div>
-  </div>
-</header>
-</div>
-
-<div class="tape" aria-hidden="true"><div class="line" id="t1"></div><div class="line rev" id="t2"></div></div>
-
-<div class="wrap">
-<section id="srv">
-  <div class="head"><div><div class="eyebrow" data-i="e1"></div><h2 data-i="h_srv"></h2></div><p data-i="p_srv"></p></div>
-  <div class="srv">
-    <div class="s"><svg viewBox="0 0 48 48"><path d="M42 8 6 22l11 4 4 13 6-8 9 7z"/><path d="m17 26 17-12"/></svg><h3 data-i="s1"></h3><div class="from"><small data-i="from"></small>$50</div><ul data-i="s1l"></ul></div>
-    <div class="s"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38M11 13h.1M16 13h.1M13 26h12M13 32h20"/></svg><h3 data-i="s2"></h3><div class="from"><small data-i="from"></small>$150</div><ul data-i="s2l"></ul></div>
-    <div class="s"><svg viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 9h6M22 38h4"/><path d="m20 20 9 5-9 5z"/></svg><h3 data-i="s3"></h3><div class="from"><small data-i="from"></small>$300</div><ul data-i="s3l"></ul></div>
-  </div>
-</section>
-
-<section id="works">
-  <div class="head"><div><div class="eyebrow" data-i="e2"></div><h2 data-i="h_w"></h2></div><p data-i="p_w"></p></div>
-  <div id="groups"></div>
-</section>
-
-<section id="how">
-  <div class="head"><div><div class="eyebrow" data-i="e3"></div><h2 data-i="h_how"></h2></div><p data-i="p_how"></p></div>
-  <ol class="steps" data-i="steps"></ol>
-</section>
-
-<section id="faq">
-  <div class="head"><div><div class="eyebrow" data-i="e4"></div><h2 data-i="h_faq"></h2></div></div>
-  <div class="faq" data-i="faq"></div>
-</section>
-
-<div class="brief" id="brief"><div class="l"><div class="eyebrow" data-i="e5"></div><h2 data-i="b_h"></h2><p data-i="b_p"></p></div>
-<form id="f">
-  <label><span data-i="f_name"></span><input type="text" name="name" required maxlength="60"></label>
-  <label><span data-i="f_biz"></span><input type="text" name="biz" required maxlength="120"></label>
-  <label><span data-i="f_link"></span><input type="text" name="link" maxlength="120"></label>
-  <label><span data-i="f_need"></span><div class="chips">
-    <label><input type="checkbox" name="need" value="0"><span data-i="s1"></span></label>
-    <label><input type="checkbox" name="need" value="1"><span data-i="s2"></span></label>
-    <label><input type="checkbox" name="need" value="2"><span data-i="s3"></span></label></div></label>
-  <label><span data-i="f_note"></span><textarea name="note" maxlength="500"></textarea></label>
-  <button class="btn" data-i="f_send"></button><small data-i="f_hint"></small>
-</form></div>
-
-<div class="cta"><div><h2 data-i="cta_h"></h2><p data-i="cta_p"></p></div><a class="btn" href="https://t.me/Web_build_uz" data-i="write"></a></div>
-<footer><span>© 2026 Web Build · <span data-i="city"></span></span><a href="https://t.me/Web_build_uz">Telegram: @Web_build_uz</a></footer>
-</div>
-
+<main class="one">
+ <header class="top"><b>Web Build</b><a href="#works" data-i="all"></a><a href="#srv" data-i="price"></a><a href="#faq" data-i="faq"></a>
+  <a class="k" href="#contact" data-i="c_n"></a>
+  <div class="lang"><button data-l="ru">RU</button><button data-l="uz">UZ</button></div></header>
+ <div class="txt">
+  <h1 data-i="h1"></h1><p data-i="p"></p>
+  <div class="go"><a class="btn" href="https://t.me/Web_build_uz" data-i="write"></a><span data-i="low"></span></div>
+  <ul class="list" id="list"></ul>
+ </div>
+ <div class="show"><a class="desk" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img alt=""></a>
+  <div class="ph"><div><img alt=""><iframe title=""></iframe><a target="_blank" rel="noopener"></a></div></div>
+  <p class="note"></p></div>
+</main>
+<section class="w" id="works"></section>
+<section class="w" id="srv"><h2 data-i="h_p"></h2><div class="pr" data-h="pr"></div></section>
+<section class="w"><div class="two"><h2 data-i="h_s"></h2><ol data-h="st"></ol></div></section>
+<section class="w" id="faq"><div class="two"><h2 data-i="faq"></h2><div data-h="qa"></div></div></section>
+<section class="end" id="brief"><div class="two"><div><h2 data-i="h_f"></h2><p data-i="p_f"></p></div>
+<form id="f"><label><span data-i="f1"></span><input type="text" name="name" required maxlength="60" autocomplete="name"></label>
+<label><span data-i="f2"></span><input type="text" name="biz" required maxlength="120"></label>
+<label class="full"><span data-i="f3"></span><input type="text" name="link" maxlength="120"></label>
+<fieldset class="full"><legend data-i="f4"></legend><div class="ch" data-h="ch"></div></fieldset>
+<label class="full"><span data-i="f5"></span><textarea name="note" maxlength="500"></textarea></label>
+<button class="btn full" data-i="f6"></button></form></div>
+<footer id="contact"><div><h2 data-i="c_h"></h2><a class="tg" href="https://t.me/Web_build_uz">@Web_build_uz</a><p data-i="c_p"></p></div>
+<div><h3 data-i="price"></h3><dl data-h="dl"></dl></div></footer>
+<p class="cp" data-i="ft"></p></section>
 <script>
 const P='https://localconsole.github.io/';
-// st: live — запущено у заказчика; demo — демо на заказ, не куплено; own — свои продукты. ph — снимок с телефона
+// [снимок, название, адрес, фон, текст, работает у заказчика?, чем занимается ru, uz]
 const W=[
- {st:'live',img:'olim',href:'https://olim-polvon.com',tag:['Сайт и бот ресторана','Restoran sayti va boti'],t:'Olim Polvon',d:['Меню, бронь стола и помощник по блюдам. Заявки приходят в Telegram. Работает на своём адресе olim-polvon.com.','Menyu, stol band qilish va taomlar bo‘yicha yordamchi. Buyurtmalar Telegramga keladi. O‘z manzilida ishlaydi: olim-polvon.com.']},
- {st:'demo',img:'riviera',href:P+'Riviera/',tag:['Сайт с бронью','Band qilish sayti'],t:'Riviera Ice',d:['Каток: сеансы, абонементы, загрузка льда прямо сейчас.','Muz maydoni: seanslar, abonementlar, hozirgi bandlik.']},
- {st:'demo',img:'original',href:P+'original/',tag:['Бот, мини-приложение, касса','Bot, mini ilova, kassa'],t:'Original Supermarket',d:['Заказ в Telegram, планшет кассы и панель администратора.','Telegramda buyurtma, kassa plansheti va admin panel.']},
- {st:'demo',img:'savat',href:P+'korzini/',tag:['Интернет-магазин','Internet-do‘kon'],t:'UZB Savat',d:['Фрукты и сухофрукты: каталог, подарочные корзины, три языка.','Meva va quruq mevalar: katalog, sovg‘a savatlari, uch til.']},
- {st:'demo',img:'hotel',href:P+'Local-Hotel/',tag:['Сайт с бронированием','Bron qilish sayti'],t:'Local Hotel',d:['Апартаменты: номера, даты заезда, заявка на бронь.','Apartamentlar: xonalar, sanalar, bron uchun ariza.']},
- {st:'demo',ph:1,img:'yapraq',href:P+'yapraq/',tag:['Магазин в телефоне','Telefondagi do‘kon'],t:'Yaprak Home',d:['Домашний текстиль: розница и опт, выбор расцветки, четыре языка.','Uy to‘qimachiligi: dona va optom, rang tanlash, to‘rt til.']},
- {st:'demo',ph:1,img:'lovestory',href:P+'lovestory-demo/',tag:['Магазин в телефоне','Telefondagi do‘kon'],t:'Love Story',d:['Пижамы и бельё: цвет, размер, скидка на вторую вещь считается сама.','Pijama va ichki kiyim: rang, o‘lcham, ikkinchi buyumga chegirma o‘zi hisoblanadi.']},
- {st:'demo',img:'mila',href:P+'mila/',tag:['Интернет-магазин','Internet-do‘kon'],t:'Mila baby & kids',d:['Детская одежда: каталог, подбор размера по росту, заказ в Telegram.','Bolalar kiyimi: katalog, bo‘yga qarab o‘lcham, Telegram orqali buyurtma.']},
- {st:'demo',img:'antel',href:P+'Antel-art/',tag:['Сайт компании','Kompaniya sayti'],t:'Antel Art',d:['Реклама и печать: каталог услуг, блог, заявка в один клик.','Reklama va bosma: xizmatlar katalogi, blog, bir bosishda ariza.']},
- {st:'demo',img:'adinora',href:P+'Adinora-Agensy/',tag:['Сайт с базой и входом','Baza va kirishli sayt'],t:'Adinora Casting',d:['Кастинг-агентство: база моделей и актёров, регистрация, три языка.','Kasting agentligi: modellar va aktyorlar bazasi, ro‘yxatdan o‘tish, uch til.']},
- {st:'demo',img:'renessans',href:P+'renessans3/',tag:['Сайт с тестами','Testli sayt'],t:'Renessans 3',d:['Учебный центр: курсы, онлайн-тест, запись на пробный урок.','O‘quv markazi: kurslar, onlayn test, sinov darsiga yozilish.']},
- {st:'own',b:'live',ph:1,img:'navbat',href:'https://t.me/navbatonline_bot',tag:['Telegram-бот · запись клиентов','Telegram-bot · mijozlarni yozish'],t:'Navbat',d:['Страница мастера с услугами и ценами. Клиент сам выбирает время.','Usta sahifasi: xizmatlar va narxlar. Mijoz vaqtni o‘zi tanlaydi.']},
- {st:'own',b:'live',ph:1,img:'navbat-panel',href:'https://t.me/navbatonline_bot',tag:['Telegram-бот · кабинет мастера','Telegram-bot · usta kabineti'],t:'Navbat: кабинет',d:['Записи по дням, часы работы, услуги, QR-код для клиентов.','Kunlik yozuvlar, ish vaqti, xizmatlar, mijozlar uchun QR-kod.']},
- {st:'own',b:'live',img:'multilevel',href:'https://t.me/Multi_level_bot',tag:['Telegram-бот · обучение','Telegram-bot · ta’lim'],t:'Multilevel Speaking',d:['Тренажёр устного экзамена: вопросы, запись ответа, разбор. Приложение для Android готовится.','Og‘zaki imtihon trenajyori: savollar, javobni yozish, tahlil. Android ilovasi tayyorlanmoqda.']},
- {st:'own',b:'soon',img:'chesshaos',href:'https://t.me/LocalConsole',tag:['Игра · Android и ПК','O‘yin · Android va PK'],t:'ChessHaos',d:['Шахматы с 17 режимами, до четырёх игроков, игра по Wi-Fi.','17 rejimli shaxmat, to‘rt o‘yinchigacha, Wi-Fi orqali o‘yin.']},
- {st:'own',b:'soon',img:'lasthaos',href:'https://t.me/LocalConsole',tag:['Игра · Android и ПК','O‘yin · Android va PK'],t:'LastHaos',d:['Шутер с карточками усилений, до 16 игроков по сети.','Kuchaytiruvchi kartali shuter, tarmoqda 16 o‘yinchigacha.']},
-];
-const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-const T={ru:{n1:'Услуги',n2:'Работы',n3:'Как работаем',n4:'Вопросы',write:'Написать в Telegram',pill:'Берём новые проекты',
- h1:'Сайты, боты и приложения, которые <em>принимают заказы</em> за вас',
- lead:'Web Build — студия из Ташкента. Сначала бесплатно делаем демо под ваш бизнес. Вы смотрите его на своём телефоне и платите, только если понравилось.',
- demo:'Заказать бесплатное демо',see:'Смотреть работы',st1:'работ: запущенные, демо и свои',st2:'предоплаты до демо',st3:'языка: рус, узб, англ',st4:'доступа после оплаты',
- e1:'Услуги и цены',h_srv:'Что мы делаем',p_srv:'Цена зависит от объёма, о ней можно договориться. После оплаты всё передаём вам.',from:'от',
- s1:'Telegram-бот',s1l:li(['Каталог и приём заказов','Запись клиентов на время','Ответы на частые вопросы','Уведомления владельцу']),
- s2:'Сайт',s2l:li(['Каталог с ценами и размерами','Корзина и заявка в Telegram','Русский, узбекский, английский','Удобно с телефона']),
- s3:'Приложение Android',s3l:li(['Ваш магазин или сервис','Публикация в Google Play','Уведомления клиентам','Работает вместе с ботом и сайтом']),
- e2:'Портфолио',h_w:'Работы, которые можно открыть',p_w:'Показываем честно: что уже работает у заказчика, что сделано как демо, а что наши собственные продукты.',
- g:{live:['Работает у заказчика','Проект запущен и принимает заявки.'],demo:['Демо на заказ','Сделаны под конкретный бизнес как бесплатное демо и показаны с согласия заказчиков. Эти проекты пока не куплены и лежат на тестовом адресе. Так выглядит то, что вы получаете до оплаты.'],own:['Свои продукты','Наши собственные проекты. Боты уже работают в Telegram. Приложения и игры готовятся к выходу в Google Play, купленных приложений на заказ у нас пока нет.']},
- b:{live:'Работает',demo:'Демо, не куплено',soon:'Скоро в Google Play'},open:'Открыть ↗',
- e3:'Процесс',h_how:'Четыре шага до запуска',p_how:'Вы ничем не рискуете: деньги только после того, как увидели результат.',
- steps:[['Вы пишете','Что продаёте и как сейчас принимаете заказы.'],['Мы делаем демо','Бесплатно, с вашими товарами и ценами.'],['Вы смотрите','Говорите, что поменять. Не понравилось — ничего не должны.'],['Запуск','После оплаты передаём полный доступ и помогаем начать.']],
- e4:'Вопросы',h_faq:'Что спрашивают чаще всего',
- faq:[['Демо правда бесплатное?','Да. Мы делаем рабочий пример с вашими товарами. Если не подошло, вы ничего не платите.'],['У нас все заказы идут через директ. Это надо менять?','Нет. Директ остаётся, а сайт или бот берёт на себя вопросы о цене, размере и наличии и собирает заказ в готовое сообщение.'],['Кому принадлежит сайт или бот после оплаты?','Вам. Мы передаём полный доступ.'],['Почему в портфолио много демо?','Мы молодая студия и показываем всё как есть. Демо в портфолио — это настоящие заказы на пробу: часть заказчиков ещё решает, часть не купила.']],
- e5:'Анкета',b_h:'Расскажите о своём деле',b_p:'Заполните пять полей. Кнопка откроет Telegram с готовым сообщением, вам останется нажать «Отправить».',f_name:'Как вас зовут',f_biz:'Чем занимаетесь, что продаёте',f_link:'Instagram или Telegram-канал (если есть)',f_need:'Что нужно',f_note:'Пожелания',f_send:'Отправить в Telegram',f_hint:'Данные никуда не сохраняются, они уходят только в ваш Telegram.',f_tpl:['Здравствуйте! Заявка с сайта Web Build.','Имя','Бизнес','Ссылка','Нужно','Пожелания','Хочу бесплатное демо.'],
- cta_h:'Заказы всё ещё идут через директ?',cta_p:'Напишите нам, и мы покажем, как это будет выглядеть у вас. Бесплатно.',city:'Ташкент'},
-uz:{n1:'Xizmatlar',n2:'Ishlar',n3:'Jarayon',n4:'Savollar',write:'Telegramda yozish',pill:'Yangi loyihalar qabul qilamiz',
- h1:'Siz uchun <em>buyurtma qabul qiladigan</em> sayt, bot va ilovalar',
- lead:'Web Build — Toshkentdagi studiya. Avval biznesingiz uchun bepul demo qilamiz. Uni telefoningizda ko‘rasiz, yoqsa to‘laysiz.',
- demo:'Bepul demo buyurtma qilish',see:'Ishlarni ko‘rish',st1:'ta ish: ishlayotgan, demo va o‘zimizniki',st2:'demogacha oldindan to‘lov',st3:'til: o‘zb, rus, ingliz',st4:'to‘lovdan so‘ng to‘liq kirish',
- e1:'Xizmatlar va narxlar',h_srv:'Nima qilamiz',p_srv:'Narx hajmga bog‘liq, kelishsa bo‘ladi. To‘lovdan so‘ng hammasini sizga topshiramiz.',from:'dan',
- s1:'Telegram-bot',s1l:li(['Katalog va buyurtma qabul qilish','Mijozlarni vaqtga yozish','Ko‘p so‘raladigan savollarga javob','Egasiga xabarnoma']),
- s2:'Sayt',s2l:li(['Narx va o‘lchamli katalog','Savat va Telegramga ariza','O‘zbek, rus, ingliz tillari','Telefonda qulay']),
- s3:'Android ilova',s3l:li(['Do‘koningiz yoki xizmatingiz','Google Play’ga joylash','Mijozlarga xabarnomalar','Bot va sayt bilan birga ishlaydi']),
- e2:'Portfolio',h_w:'Ochib ko‘rsa bo‘ladigan ishlar',p_w:'Halol ko‘rsatamiz: nima buyurtmachida ishlayapti, nima demo sifatida qilingan va nima o‘z mahsulotimiz.',
- g:{live:['Buyurtmachida ishlayapti','Loyiha ishga tushgan va arizalar qabul qilmoqda.'],demo:['Buyurtma asosidagi demolar','Aniq biznes uchun bepul demo sifatida qilingan va buyurtmachilar roziligi bilan ko‘rsatilgan. Bu loyihalar hali sotib olinmagan va sinov manzilida turibdi. To‘lovgacha siz ham shunday namunani olasiz.'],own:['O‘z mahsulotlarimiz','O‘zimizning loyihalar. Botlar Telegramda ishlayapti. Ilovalar va o‘yinlar Google Play’ga chiqishga tayyorlanmoqda, buyurtma asosida sotilgan ilovamiz hozircha yo‘q.']},
- b:{live:'Ishlayapti',demo:'Demo, sotib olinmagan',soon:'Tez orada Google Play’da'},open:'Ochish ↗',
- e3:'Jarayon',h_how:'Ishga tushirishgacha to‘rt qadam',p_how:'Hech qanday xavf yo‘q: pul faqat natijani ko‘rganingizdan keyin.',
- steps:[['Siz yozasiz','Nima sotasiz va buyurtmalarni qanday qabul qilasiz.'],['Biz demo qilamiz','Bepul, sizning mahsulot va narxlaringiz bilan.'],['Siz ko‘rasiz','Nimani o‘zgartirishni aytasiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Ishga tushirish','To‘lovdan so‘ng to‘liq kirishni beramiz va boshlashga yordam beramiz.']],
- e4:'Savollar',h_faq:'Eng ko‘p so‘raladigan savollar',
- faq:[['Demo rostdan bepulmi?','Ha. Mahsulotlaringiz bilan ishlaydigan namuna qilamiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Bizda buyurtmalar direkt orqali. Buni o‘zgartirish kerakmi?','Yo‘q. Direkt qoladi, sayt yoki bot esa narx, o‘lcham va mavjudlik haqidagi savollarga javob beradi va buyurtmani tayyor xabarga yig‘adi.'],['To‘lovdan keyin sayt yoki bot kimniki?','Sizniki. To‘liq kirishni topshiramiz.'],['Nega portfolioda demolar ko‘p?','Biz yosh studiyamiz va hammasini boricha ko‘rsatamiz. Portfoliodagi demolar haqiqiy sinov buyurtmalari: ba’zi buyurtmachilar hali o‘ylayapti, ba’zilari sotib olmagan.']],
- e5:'Anketa',b_h:'Ishingiz haqida yozing',b_p:'Beshta maydonni to‘ldiring. Tugma Telegramni tayyor xabar bilan ochadi, sizga faqat «Yuborish»ni bosish qoladi.',f_name:'Ismingiz',f_biz:'Nima bilan shug‘ullanasiz, nima sotasiz',f_link:'Instagram yoki Telegram-kanal (bo‘lsa)',f_need:'Nima kerak',f_note:'Istaklar',f_send:'Telegramga yuborish',f_hint:'Ma’lumot hech qayerda saqlanmaydi, faqat Telegramingizga o‘tadi.',f_tpl:['Assalomu alaykum! Web Build saytidan ariza.','Ism','Biznes','Havola','Kerak','Istaklar','Bepul demo xohlayman.'],
- cta_h:'Buyurtmalar hali ham direkt orqalimi?',cta_p:'Bizga yozing, sizda qanday ko‘rinishini ko‘rsatamiz. Bepul.',city:'Toshkent'}};
-let L=localStorage.lcl||'ru';
-const $=s=>document.querySelector(s);
-function card(w,t,i){const b=w.b||w.st;return `<a class="w${w.st=='live'?' wide':''}" href="${w.href}" target="_blank" rel="noopener"><div class="frame${w.ph?' ph':''}"><span class="open">${t.open}</span><img src="img/${w.img}.jpg" alt="${w.t}" loading="lazy"></div><div class="t"><span class="badge ${b}">${t.b[b]}</span><span class="tag" style="display:block">${w.tag[i]}</span><h3>${w.t}</h3><p>${w.d[i]}</p></div></a>`}
-function render(){
- const t=T[L],i=L=='ru'?0:1;document.documentElement.lang=L;
- document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];
-  if(e.dataset.i=='steps')e.innerHTML=v.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
-  else if(e.dataset.i=='faq')e.innerHTML=v.map((s,n)=>`<details${n?'':' open'}><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
-  else e.innerHTML=v});
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==L));
- $('#groups').innerHTML=['live','demo','own'].map(st=>{const a=W.filter(w=>w.st==st);return `<div class="grp"><h3 class="g">${t.g[st][0]}<i>${a.length}</i></h3><p>${t.g[st][1]}</p><div class="grid">${a.map(w=>card(w,t,i)).join('')}</div></div>`}).join('');
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(b){L=localStorage.lcl=b.dataset.l;render()}});
-const wide=W.filter(w=>!w.ph).map(w=>`<img src="img/${w.img}.jpg" alt="">`);
-$('#t1').innerHTML=[...wide,...wide].join('');$('#t2').innerHTML=[...wide.slice().reverse(),...wide.slice().reverse()].join('');
-$('#f').addEventListener('submit',e=>{e.preventDefault();const t=T[L],d=new FormData(e.target),p=t.f_tpl,
- need=d.getAll('need').map(i=>[t.s1,t.s2,t.s3][i]).join(', '),r=[p[0],'',p[1]+': '+d.get('name').trim(),p[2]+': '+d.get('biz').trim()];
- if(d.get('link').trim())r.push(p[3]+': '+d.get('link').trim());if(need)r.push(p[4]+': '+need);if(d.get('note').trim())r.push(p[5]+': '+d.get('note').trim());r.push('',p[6]);
- location.href='https://t.me/Web_build_uz?text='+encodeURIComponent(r.join('\n'))});
-render();
+ ['olim','Olim Polvon','https://olim-polvon.com','#e3ab4b','#241503',1,'ресторан','restoran'],
+ ['lovestory','Love Story',P+'lovestory-demo/','#efb9c1','#3a0a10',0,'магазин белья','ichki kiyim do‘koni'],
+ ['yapraq','Yaprak Home',P+'yapraq/','#0b4a54','#f1f7f5',0,'домашний текстиль','uy to‘qimachiligi'],
+ ['original','Original',P+'original/','#ffcf1a','#3d0006',0,'супермаркет','supermarket'],
+ ['hotel','Local Hotel',P+'Local-Hotel/','#9cc4ec','#0e2140',0,'апартаменты','apartamentlar'],
+ ['riviera','Riviera Ice',P+'Riviera/','#ec8e70','#2c0f06',0,'каток','muz maydoni']];
+// все работы: группа, ширина из 12, снимок, название, адрес, фон, текст, описание ru, uz
+const A=[
+ ['live',12,'olim','Olim Polvon','https://olim-polvon.com','#e3ab4b','#241503','Сайт и Telegram-бот ресторана: меню, бронь стола, помощник по блюдам. Заявки приходят в Telegram.','Restoran sayti va Telegram-boti: menyu, stol band qilish, taomlar bo‘yicha yordamchi. Arizalar Telegramga keladi.'],
+ ['demo',7,'lovestory','Love Story',P+'lovestory-demo/','#efb9c1','#3a0a10','Пижамы и бельё. Цвет и размер, скидка на вторую вещь считается сама.','Pijama va ichki kiyim. Rang va o‘lcham, ikkinchi buyumga chegirma o‘zi hisoblanadi.'],
+ ['demo',5,'original','Original',P+'original/','#ffcf1a','#3d0006','Супермаркет: заказ в Telegram, планшет кассы, панель администратора.','Supermarket: Telegramda buyurtma, kassa plansheti, admin panel.'],
+ ['demo',5,'hotel','Local Hotel',P+'Local-Hotel/','#9cc4ec','#0e2140','Апартаменты: номера, даты заезда, заявка на бронь.','Apartamentlar: xonalar, sanalar, bron uchun ariza.'],
+ ['demo',7,'yapraq','Yaprak Home',P+'yapraq/','#0b4a54','#f1f7f5','Домашний текстиль в розницу и оптом, четыре языка.','Uy to‘qimachiligi dona va optom, to‘rt til.'],
+ ['demo',4,'savat','UZB Savat',P+'korzini/','#7d1a3e','#fff3ec','Фрукты, сухофрукты и подарочные корзины.','Meva, quruq mevalar va sovg‘a savatlari.'],
+ ['demo',4,'riviera','Riviera Ice',P+'Riviera/','#ec8e70','#2c0f06','Каток: сеансы, абонементы, загрузка льда.','Muz maydoni: seanslar, abonementlar, bandlik.'],
+ ['demo',4,'mila','Mila baby & kids',P+'mila/','#c23a77','#fff','Детская одежда, подбор размера по росту.','Bolalar kiyimi, bo‘yga qarab o‘lcham.'],
+ ['demo',4,'antel','Antel Art',P+'Antel-art/','#b9dc62','#12290a','Реклама и печать: каталог услуг, блог, заявка.','Reklama va bosma: xizmatlar, blog, ariza.'],
+ ['demo',4,'adinora','Adinora Casting',P+'Adinora-Agensy/','#c79aa3','#2e0a15','Кастинг: база моделей и актёров, вход, анкета.','Kasting: modellar bazasi, kirish, anketa.'],
+ ['demo',4,'renessans','Renessans 3',P+'renessans3/','#0f7646','#fff','Учебный центр: курсы, онлайн-тест, запись.','O‘quv markazi: kurslar, onlayn test, yozilish.'],
+ ['own',7,'navbat','Navbat','https://t.me/navbatonline_bot','#f0652f','#2a0d02','Бот записи для мастеров. Клиент сам выбирает время, мастер видит записи по дням. Работает.','Ustalar uchun yozilish boti. Mijoz vaqtni o‘zi tanlaydi, usta yozuvlarni kunma-kun ko‘radi. Ishlayapti.'],
+ ['own',5,'multilevel','Multilevel Speaking','https://t.me/Multi_level_bot','#e2562c','#fff','Бот для подготовки к устному экзамену. Работает, приложение для Android готовится.','Og‘zaki imtihonga tayyorlov boti. Ishlayapti, Android ilovasi tayyorlanmoqda.'],
+ ['own',6,'chesshaos','ChessHaos','https://t.me/LocalConsole','#2b1a63','#f3eeff','Шахматы с 17 режимами, до четырёх игроков. Скоро в Google Play.','17 rejimli shaxmat, to‘rt o‘yinchigacha. Tez orada Google Play’da.'],
+ ['own',6,'lasthaos','LastHaos','https://t.me/LocalConsole','#e08a3a','#2b1200','Шутер с карточками усилений, до 16 игроков. Скоро в Google Play.','Kuchaytiruvchi kartali shuter, 16 o‘yinchigacha. Tez orada Google Play’da.']];
+const FULL=['multilevel','chesshaos','lasthaos'];
+function pics(a){const k=a[2];if(k=='navbat')return '<img class="m m2" src="img/navbat.webp" alt="" loading="lazy"><img class="m" src="img/navbat-panel.webp" alt="" loading="lazy">';
+ if(FULL.includes(k))return `<img class="f${k=='multilevel'?' c':''}" src="img/${k}.webp" alt="" loading="lazy">`;
+ return `<img src="img/${k}-d.webp" alt="" loading="lazy">`+(a[1]==12?`<img class="m" src="img/${k}-m.webp" alt="" loading="lazy">`:'')}
+const T={ru:{h1:'Делаем сайты и Telegram⁠-⁠ботов для магазинов, кафе и отелей',p:'Сначала бесплатно соберём пример с вашими товарами и ценами. Откроете его на своём телефоне и заплатите, только если понравится.',write:'Написать Азизбеку',low:'Бот от $50, сайт от $150',all:'Все работы',price:'Цены',faq:'Вопросы',live:'работает',demo:'демо',
+  c_n:'Контакты',c_h:'Напишите нам в Telegram',c_p:'Отвечает Азизбек. Можно просто прислать ссылку на свой Instagram или канал.',h_p:'Сколько это стоит',h_s:'Как это идёт',h_f:'Соберём пример для вас',p_f:'Ответьте на несколько вопросов. Откроется Telegram с готовым сообщением, останется нажать «Отправить». На сайте ничего не сохраняется.',ft:'Азизбек, Web Build, Ташкент',
+  f1:'Как вас зовут',f2:'Что продаёте',f3:'Instagram или Telegram, если есть',f4:'Что нужно',f5:'Пожелания',f6:'Открыть Telegram',open:'Открыть сайт',from:'от',
+  tp:['Здравствуйте! Пишу с сайта Web Build.','Имя','Чем занимаюсь','Ссылка','Нужно','Пожелания','Хочу бесплатный пример.'],
+  g:{live:['Работает у заказчика','Сайт запущен на своём адресе и принимает заявки.'],demo:['Примеры для заказчиков','Собраны бесплатно под конкретный бизнес. Эти сайты пока не куплены: такой же пример вы получите до оплаты.'],own:['Наши собственные','Боты уже работают в Telegram, игры готовятся к выходу. Приложений на заказ у нас пока не покупали.']},
+  pr:[['Telegram-бот','$50','Каталог и заказы, запись на время, ответы на частые вопросы, уведомления владельцу.'],['Сайт','$150','Товары с ценами и размерами, корзина, заявка в Telegram, русский, узбекский и английский.'],['Приложение для Android','$300','Ваш магазин или сервис, публикация в Google Play, уведомления клиентам.']],
+  st:[['Вы пишете','Что продаёте и как сейчас принимаете заказы.'],['Мы собираем пример','Бесплатно, с вашими товарами и ценами.'],['Вы смотрите и правите','Не понравилось, значит, ничего не должны.'],['Запускаем','После оплаты всё ваше: передаём полный доступ и помогаем начать.']],
+  qa:[['Пример правда бесплатный?','Да. Вы получаете рабочую ссылку с вашими товарами. Не подошло, ничего не платите.'],['Мы принимаем заказы в директе. Это придётся менять?','Нет, директ остаётся. Сайт или бот отвечает на вопросы о цене, размере и наличии, а вам приходит готовый заказ.'],['Чей сайт после оплаты?','Ваш. Передаём полный доступ.'],['Почему у вас много примеров и мало запущенных сайтов?','Мы молодая студия и показываем как есть. Часть владельцев ещё решает, часть не купила.']],
+  n:(w,m)=>`${m?'Нажмите на экран, сайт откроется целиком.':ok?'Это не картинка. Листайте и нажимайте прямо в телефоне.':'Подключаем живой сайт.'} ${w[5]?'Работает у заказчика.':'Демо для заказчика, пока не куплено.'} <a href="${w[2]}" target="_blank" rel="noopener">Открыть целиком</a>`},
+ uz:{h1:'Do‘kon, kafe va mehmonxonalarga sayt va Telegram⁠-⁠bot qilamiz',p:'Avval mahsulot va narxlaringiz bilan bepul namuna yig‘amiz. Uni telefoningizda ochib ko‘rasiz, yoqsa, keyin to‘laysiz.',write:'Azizbekka yozish',low:'Bot $50 dan, sayt $150 dan',all:'Hamma ishlar',price:'Narxlar',faq:'Savollar',live:'ishlayapti',demo:'demo',
+  c_n:'Aloqa',c_h:'Telegramda yozing',c_p:'Azizbek javob beradi. Instagram yoki kanalingiz havolasini yuborsangiz ham bo‘ladi.',h_p:'Qancha turadi',h_s:'Ish qanday boradi',h_f:'Sizga namuna yig‘amiz',p_f:'Bir nechta savolga javob bering. Telegram tayyor xabar bilan ochiladi, faqat «Yuborish»ni bosasiz. Saytda hech narsa saqlanmaydi.',ft:'Azizbek, Web Build, Toshkent',
+  f1:'Ismingiz',f2:'Nima sotasiz',f3:'Instagram yoki Telegram, bo‘lsa',f4:'Nima kerak',f5:'Istaklar',f6:'Telegramni ochish',open:'Saytni ochish',from:'',
+  tp:['Assalomu alaykum! Web Build saytidan yozyapman.','Ism','Nima bilan shug‘ullanaman','Havola','Kerak','Istaklar','Bepul namuna olmoqchiman.'],
+  g:{live:['Buyurtmachida ishlayapti','Sayt o‘z manzilida ochilgan va arizalar qabul qiladi.'],demo:['Buyurtmachilar uchun namunalar','Aniq biznes uchun bepul yig‘ilgan. Bu saytlar hali sotib olinmagan: to‘lovgacha siz ham shunday namuna olasiz.'],own:['O‘zimizniki','Botlar Telegramda ishlayapti, o‘yinlar chiqishga tayyorlanmoqda. Buyurtma asosidagi ilovamizni hali sotib olishmagan.']},
+  pr:[['Telegram-bot','$50 dan','Katalog va buyurtmalar, vaqtga yozilish, ko‘p so‘raladigan savollarga javob, egasiga xabar.'],['Sayt','$150 dan','Narx va o‘lchamli mahsulotlar, savat, Telegramga ariza, o‘zbek, rus va ingliz tillari.'],['Android ilova','$300 dan','Do‘koningiz yoki xizmatingiz, Google Play’ga joylash, mijozlarga xabarnomalar.']],
+  st:[['Siz yozasiz','Nima sotasiz va buyurtmani hozir qanday olasiz.'],['Biz namuna yig‘amiz','Bepul, sizning mahsulot va narxlaringiz bilan.'],['Siz ko‘rib, tuzattirasiz','Yoqmasa, hech narsa to‘lamaysiz.'],['Ishga tushiramiz','To‘lovdan keyin hammasi sizniki: to‘liq kirishni beramiz va boshlashga yordam beramiz.']],
+  qa:[['Namuna rostdan bepulmi?','Ha. Mahsulotlaringiz bilan ishlaydigan havola olasiz. Yoqmasa, hech narsa to‘lamaysiz.'],['Buyurtmani direktda olamiz. Buni o‘zgartirish kerakmi?','Yo‘q, direkt qoladi. Sayt yoki bot narx, o‘lcham va borligi haqidagi savollarga javob beradi, sizga tayyor buyurtma keladi.'],['To‘lovdan keyin sayt kimniki?','Sizniki. To‘liq kirishni topshiramiz.'],['Nega namunalar ko‘p, ishga tushgan saytlar kam?','Biz yosh studiyamiz va boricha ko‘rsatamiz. Egalarining bir qismi hali o‘ylayapti, bir qismi olmadi.']],
+  n:(w,m)=>`${m?'Ekranni bosing, sayt to‘liq ochiladi.':ok?'Bu rasm emas. Telefon ichida varaqlang va bosing.':'Jonli sayt ulanmoqda.'} ${w[5]?'Buyurtmachida ishlayapti.':'Buyurtmachi uchun demo, hali sotib olinmagan.'} <a href="${w[2]}" target="_blank" rel="noopener">To‘liq ochish</a>`}};
+const $=s=>document.querySelector(s),wide=matchMedia('(min-width:1001px)'),fr=$('.ph iframe');
+let L='ru',n=0,ok=false;try{L=localStorage.lcl||L}catch{}
+function text(){const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[e.dataset.i]);
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==L));
+ const H={dl:t.pr.map(p=>`<dt>${p[0]}</dt><dd>${t.from} ${p[1]}</dd>`),pr:t.pr.map(p=>`<div><b>${p[0]}</b><span>${p[2]}</span><em>${t.from} ${p[1]}</em></div>`),st:t.st.map(p=>`<li><div><b>${p[0]}</b>${p[1]}</div></li>`),
+  qa:t.qa.map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p></details>`),ch:t.pr.map(p=>`<label><input type="checkbox" name="need" value="${p[0]}">${p[0]}</label>`)};
+ for(const k in H)document.querySelector(`[data-h=${k}]`).innerHTML=H[k].join('');
+ $('#works').innerHTML=['live','demo','own'].map(g=>`<div class="grp"><header><h2>${t.g[g][0]}</h2><p>${t.g[g][1]}</p></header>`+A.filter(a=>a[0]==g).map(a=>
+  `<a class="t${a[1]==12?' big':(a[1]==7&&g=='own')||a[2]=='lasthaos'?' solo':''}" style="--c:${a[1]};--b:${a[5]};--i:${a[6]}" href="${a[4]}" target="_blank" rel="noopener"><div class="a"><h3>${a[3]}</h3><p>${a[L=='ru'?7:8]}</p>${a[1]==12?`<span class="o">${t.open}</span>`:''}</div><div class="v${a[2]=='navbat'?' ph2':''}">${pics(a)}</div></a>`).join('')+'</div>').join('');
+ $('#list').innerHTML=W.map((w,i)=>`<li><button data-w="${i}" aria-pressed="${i==n}"><span>${w[1]}</span><small>${w[L=='ru'?6:7]}, ${w[5]?t.live:t.demo}</small></button></li>`).join('');
+ note()}
+function note(){$('.note').innerHTML=T[L].n(W[n],!wide.matches)}
+function show(){const w=W[n],r=document.documentElement.style;r.setProperty('--bg',w[3]);r.setProperty('--ink',w[4]);
+ document.querySelectorAll('[data-w]').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));
+ for(const [s,k] of [['.desk img','d'],['.ph img','m']]){const o=$(s),c=o.cloneNode();c.src=`img/${w[0]}-${k}.webp`;c.className='in';o.replaceWith(c)}
+ $('.ph a').href=$('.desk').href=w[2];$('.ph a').ariaLabel=w[1];ok=false;note();
+ clearTimeout(tm);fr.classList.remove('ok');fr.title=w[1];if(wide.matches){if(document.readyState=='complete')fr.src=w[2];else addEventListener('load',()=>fr.src=W[n][2],{once:true})}}
+// снимок держим, пока живой сайт под ним не загрузился и не показал свою заставку (3,5 с)
+let tm;fr.onload=()=>{clearTimeout(tm);if(fr.src)tm=setTimeout(()=>{fr.classList.add('ok');ok=true;note()},3500)};
+document.addEventListener('click',e=>{const l=e.target.closest('[data-l]'),b=e.target.closest('[data-w]');
+ if(l){L=l.dataset.l;try{localStorage.lcl=L}catch{}text()}
+ if(b&&+b.dataset.w!=n){n=+b.dataset.w;show()}});
+$('#f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),p=T[L].tp,v=k=>d.getAll(k).join(', ').trim();
+ const m=[p[0],'',...['name','biz','link','need','note'].map((k,i)=>v(k)&&p[i+1]+': '+v(k)).filter(Boolean),'',p[6]].join('\n');
+ open('https://t.me/Web_build_uz?text='+encodeURIComponent(m),'_blank')||(location.href='https://t.me/Web_build_uz?text='+encodeURIComponent(m))};
+wide.onchange=()=>{text();show()};
+text();show();
 </script>
 </body>
 </html>
